@@ -279,6 +279,7 @@ button:disabled,.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{bo
 .pb{position:relative;display:grid}.pb.wide{grid-column:1/-1}.pb:has(>button[hidden]){display:none}
 .nohap .hap,.pb:has(>button:disabled)>.hap{display:none}.hap.rest{pointer-events:none}
 .vt.dn{filter:brightness(.85)}#vtg{min-height:56px;margin-top:10px;font-size:17px;padding:4px 16px}#vtg[aria-pressed=false]{background:#77746a;color:#fff}
+.mv{width:100%;min-height:62px;margin-top:12px;font-size:19px}
 #vm{margin-top:8px;font-size:15px;font-weight:800;min-height:24px}
 </style></head><body>
 <header><div class="in"><h1>次に来る車と1日の予定</h1><div class="sw" id="sw" role="group" aria-label="車と1日の予定の切り替え"><button type="button" id="a-car" aria-pressed="true">車</button><button type="button" id="a-day" aria-pressed="false">1日の予定</button></div><span id="sub" hidden></span><span id="clock"></span></div></header>
@@ -301,7 +302,7 @@ button:disabled,.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{bo
 <div id="runs" role="group" aria-label="撮る場所の切り替え"></div>
 <label for="place" id="pl">場所の名前（書かなくてもOK）</label><input id="place" type="text" maxlength="30" autocomplete="off" enterkeyhint="done">
 <div class="two"><button type="button" id="copy">記録を写す</button><button type="button" id="newrun">次の場所で始める</button></div>
-<p id="cm" role="status"></p><textarea id="txt" readonly hidden aria-label="写す文"></textarea>
+<button type="button" id="cmove" class="mv" hidden>電波なし版へ写す</button><p id="cm" role="status"></p><textarea id="txt" readonly hidden aria-label="写す文"></textarea>
 <p id="save" role="status"></p>
 <ul id="rows"></ul><div class="chips" id="rc" role="group" aria-label="クラス" hidden></div><ol id="rk" hidden></ol>
 <ul id="rn" hidden><li><b>出し方</b>通った時刻から、出走時刻を引いて比べています。スマホの時計がずれていても、差は変わりません。</li><li><b>1秒くらいの差は「ほぼ同じ」</b>指で押す分のずれがあるからです。順番は決められません。</li><li><b>この順位に入っていないもの</b>ペナルティ、出走の遅れ、ほかの区間のタイム。</li><li><b>合わなくなる時</b>途中で出走の順番や間隔が変わった時。出走表の時刻のまま計算しているためです。</li></ul></div></main>
@@ -312,15 +313,15 @@ button:disabled,.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{bo
 <p id="dm" role="status"><span></span><button type="button" id="dback" hidden>消したのを戻す</button></p>
 <p id="asof"></p><ul id="drows"></ul>
 <button type="button" id="bcal" hidden>カレンダーから入れる</button><div id="cal" hidden></div>
-<button type="button" id="p-imp2" hidden>写してきた予定を入れる</button><div id="dset"></div>
-<div class="two" id="dtwo"><button type="button" id="dmove" class="w" hidden>電波なし版へ写す</button><button type="button" id="dcopy">記録を写す</button><button type="button" id="dreuse"></button></div><textarea id="dtxt" readonly hidden aria-label="写す文"></textarea>
+<button type="button" id="p-imp2" hidden>写してきた予定と車を入れる</button><div id="dset"></div>
+<button type="button" id="dmove" class="mv" hidden>電波なし版へ写す</button><div class="two" id="dtwo"><button type="button" id="dcopy">記録を写す</button><button type="button" id="dreuse"></button></div><textarea id="dtxt" readonly hidden aria-label="写す文"></textarea>
 <p id="ds" role="status"></p></div></main>
 <main id="v-how" class="in" hidden><div id="how"><h2>やることは、押すだけ</h2>
 <ol><li><i>1</i><span><b>先頭車が目の前を通ったら「通った」</b>を押す。秒読みが始まる</span></li><li><i>2</i><span><b>車が通るたびに「通った」</b>。秒読みが、その車に合わせ直される</span></li><li><i>3</i><span>来なければ<b>「とばす」</b>。押し間違いは<b>「ひとつ戻す」</b></span></li></ol>
 <h2>困った時</h2>
 <ul><li><b>違う車が先に来た</b>「とばす」を押してから「通った」。とばした車が後で来たら、「記録」でその車を押す。</li><li><b>途中から撮り始めた</b>「記録」で、今通った車を押す。そこから秒読みが始まる。</li><li><b>場所を変えた</b>「記録」の「次の場所で始める」。前の場所の記録は残る。</li></ul>
 <h2>1日の予定</h2>
-<ul><li><b>上の「1日の予定」を押す</b>次の予定と、あと何分かが大きく出ます。時間になったら、その次の予定までの残りに変わります。</li><li><b>「済んだ」「とばす」「ひとつ戻す」</b>車の画面と同じです。押した時刻が残ります。</li><li><b>足す、直す、消す</b>「予定と記録」で。直す時は、その予定を押します。明日の分も先に作れます。</li><li><b>青・黄・赤の帯</b>青はまだ大丈夫、黄は片付けや支度の時間、赤の点滅は出る時刻。「着く時刻 − 移動時間 − 余裕」で出しています。出発したら「出た！」を押すと「移動中」に変わります。</li><li><b>移動時間が分からない時</b>締め切りまでの残り時間だけを出します。後から入れれば、色が付きます。</li><li><b>スイーパーが通るまで出られない場所</b>「出られる時刻」が入っていれば、間に合わないことを先に知らせます。</li><li><b>大会が遅れている時</b>「通った」の時刻が10分以上遅いと、後ろの予定を「見込み」でずらします。着く締め切りは動かしません。</li><li><b>安全の決まり</b>この画面には時刻しかありません。必ず、もとの資料を見てください。間に合わない時は、急がず次をとばします。</li><li><b>ラリーの車を撮る時間</b>足す時に印を付けると、その時間に「車の画面へ」が出ます。車の画面にも、次の予定が小さく出ます。</li><li><b>音は鳴りません</b>お知らせも届きません。画面を見て使う物です。1日は、夜中の2時で切り替わります。</li></ul>
+<ul><li><b>上の「1日の予定」を押す</b>次の予定と、あと何分かが大きく出ます。時間になったら、その次の予定までの残りに変わります。</li><li><b>「済んだ」「とばす」「ひとつ戻す」</b>車の画面と同じです。押した時刻が残ります。</li><li><b>足す、直す、消す</b>「予定と記録」で。直す時は、その予定を押します。明日の分も先に作れます。</li><li><b>青・黄・赤の帯</b>青はまだ大丈夫、黄は片付けや支度の時間、赤の点滅は出る時刻。「着く時刻 − 移動時間 − 余裕」で出しています。出発したら「出た！」を押すと「移動中」に変わります。</li><li><b>移動時間が分からない時</b>締め切りまでの残り時間だけを出します。後から入れれば、色が付きます。</li><li><b>スイーパーが通るまで出られない場所</b>「出られる時刻」が入っていれば、間に合わないことを先に知らせます。</li><li><b>大会が遅れている時</b>「通った」の時刻が10分以上遅いと、後ろの予定を「見込み」でずらします。着く締め切りは動かしません。</li><li><b>安全の決まり</b>この画面には時刻しかありません。必ず、もとの資料を見てください。間に合わない時は、急がず次をとばします。</li><li><b>ラリーの車を撮る時間</b>足す時に印を付けると、その時間に「車の画面へ」が出ます。車の画面にも、次の予定が小さく出ます。</li><li><b>時間になっても、知らせは鳴りません</b>お知らせも届きません。画面を見て使う物です。1日は、夜中の2時で切り替わります。</li></ul>
 <h2>知っておくこと</h2>
 <ul><li><b>仮の順位</b>「記録」の「仮の順位」を押すと、ためた時刻から順位と先頭との差が出ます。撮った場所までの仮の物で、公式の結果ではありません。</li><li><b>秒読みは目安</b>出走時刻の差から出しています。遅れ、リタイア、順番の入れ替えは分かりません。</li><li><b>時刻は、このスマホの時計</b>カメラの時計とのずれは、最初に見ておくと後が楽です。</li><li id="net"><b>電波のない所へ行く前に開いておく</b>開いたままなら、通信なしで動く作りです。画面を閉じたり、ほかのアプリの後で読み込み直しになると、電波のある所まで開けません。</li><li><b>もしもの控え</b>先頭車を押したら「記録」を画面の写真に撮る。全部の車の目安の時刻が載っています。</li><li><b>画面が消えないように</b><span id="wl">「通った」を押すと、消えないようにできるか試します。</span></li></ul>
 <h2>音と振動</h2>
@@ -473,7 +474,7 @@ $("a-car").addEventListener("click",()=>setApp("car"));$("a-day").addEventListen
 for(const x of ["next","log","how"])$("t-"+x).addEventListener("click",()=>go(x));
 const set=(e,s)=>{if(e.textContent!==s)e.textContent=s};drawSnd();drawVib();
 /* 大きな数字を枠の中に描く。描く字と同じ物で幅を測り、枠に合わせて縮めてから描くので、字がどう大きくなってもはみ出さない */
-const VER="1230-2315",FF='-apple-system,system-ui,"Helvetica Neue","Hiragino Sans",sans-serif',done=new Map(),info={};
+const VER="1230-2300b",FF='-apple-system,system-ui,"Helvetica Neue","Hiragino Sans",sans-serif',done=new Map(),info={};
 const CUT={"通ったら押す":4,"先頭車を待つ":4,"おつかれさまでした":4,"最後の予定":3,"リスト待ち":3,"今すぐ出る":3};
 const lines=s=>{const k=CUT[s]||(/時間\d/.test(s)?s.indexOf("時間")+2:0);return k?[s.slice(0,k),s.slice(k)]:[s]};
 const paint=(id,s,o={})=>{const c=$(id);try{const W=c.clientWidth,H=c.clientHeight;if(!(W>0&&H>0))return;const D=Math.min(4,window.devicePixelRatio||1),col=getComputedStyle(c).color,now=Date.now(),key=[s,W,H,D,col].join("|"),old=done.get(id);if(old&&old.key===key&&now-old.at<3000)return;done.set(id,{key,at:now});
@@ -575,11 +576,11 @@ $("dcopy").addEventListener("click",async()=>{const d=shown(),q=dcalc(d),b=$("dt
 const drawSmp=()=>{set($("smpl"),smp.label);$("smp").replaceChildren(...sample().map(x=>{const l=el("li"),s=el("span","",x.name+" ");if(x.src!=="自分")s.append(el("span","src",x.src));l.append(el("i","",x.h),s);return l}))};drawSmp();
 const okSmp=x=>x&&typeof x.label==="string"&&Array.isArray(x.items)&&x.items.length&&x.items.every(i=>/^[a-z0-9]+$/.test(i.id)&&okH(String(i.h)));
 /* 電波なし版へ予定を渡す。中身はサイトに置かず、写して貼るだけ。OFF に置き場所を入れると「写す」ボタンが出る */
-const OFF="",pack=d=>"TSUGI1:"+btoa(Array.from(new TextEncoder().encode(JSON.stringify({day:d.items.length?{...d,ops:[]}:null,list:C.length?LIST:null})),c=>String.fromCharCode(c)).join("")),unpack=s=>{const m=/TSUGI1:([A-Za-z0-9+/=]+)/.exec(s||"");if(!m)return null;try{const x=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)))),r={day:okDay(x.day)?cleanDay(x.day):null,list:okList(x.list)?x.list:null};return r.day||r.list?r:null}catch{return null}};
+const OFF="https://katotaku7.github.io/color-timer/",pack=d=>"TSUGI1:"+btoa(Array.from(new TextEncoder().encode(JSON.stringify({day:d.items.length?{...d,ops:[]}:null,list:C.length?LIST:null})),c=>String.fromCharCode(c)).join("")),unpack=s=>{const m=/TSUGI1:([A-Za-z0-9+/=]+)/.exec(s||"");if(!m)return null;try{const x=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)))),r={day:okDay(x.day)?cleanDay(x.day):null,list:okList(x.list)?x.list:null};return r.day||r.list?r:null}catch{return null}};
 const bring=s=>{const u=unpack(s);if(!u)return false;const d=u.day;if(u.list&&u.list.key!==LIST.key){try{localStorage.setItem("tsugi-list",JSON.stringify(u.list));if(d)localStorage.setItem("tsugi-app","day")}catch{}if(d&&!D[d.id]?.items.length)dkeep(d);location.reload();return true}if(!d){dsay("リストは、もう入っています。");return true}const o=D[d.id];if(o?.items.length){news[d.id]=d;takeNews()}else dkeep(d);dsel=d.id;go("log");dsay(dname(d.id)+"の予定を入れました。");return true};
-$("p-imp").hidden=!PWA;$("dmove").hidden=!OFF;
+$("p-imp").hidden=!PWA;for(const i of ["dmove","cmove"])$(i).hidden=!OFF||PWA;
 $("p-imp2").hidden=!PWA;for(const i of ["p-imp","p-imp2"])$(i).addEventListener("click",async()=>{let s="";try{s=await navigator.clipboard.readText()}catch{}if(!bring(s)){go("log");dsay("写した予定が見つかりませんでした。もとの画面で「電波なし版へ写す」を押してから、もう一度。")}});
-$("dmove").addEventListener("click",async()=>{const t=pack(shown());try{await navigator.clipboard.writeText(t);dsay("写しました。電波なし版を開いて「写してきた予定を入れる」を押してください。")}catch{$("dtxt").value=t;$("dtxt").hidden=false;dsay("自動では写せませんでした。下の文を長押しして写してください。")}});
+for(const[i,say,box]of[["dmove",s=>dsay(s),"dtxt"],["cmove",s=>note(s),"txt"]])$(i).addEventListener("click",async()=>{if(ddemo||demo)return say("練習の間は写せません。");const t=pack(i==="dmove"?shown():today()||blank(todayId()));try{await navigator.clipboard.writeText(t);say("予定と車を写しました。電波なし版を開いて「写してきた予定と車を入れる」を押してください。")}catch{$(box).value=t;$(box).hidden=false;say("自動では写せませんでした。下の文を長押しして写してください。")}});
 $("p-new").addEventListener("click",()=>{dsel=null;go("log")});
 $("p-use").addEventListener("click",()=>{const id=todayId();dkeep({...blank(id),rev:D[id]?.rev||0,items:sample().map(i=>({...i,id:newId()}))});dsel=null;go("log");dsay("見本を今日に入れました。予定を押すと、直せます。消せます。")});
 $("p-demo").addEventListener("click",()=>{const id=dkey(Date.now());const items=sample();ddemo={...blank(id),items,v0:day0(id)+(Math.min(...items.map(i=>imin(i.h)))-15)*60000,r0:Date.now(),sp:180};dopen=ed=null;go("next")});
