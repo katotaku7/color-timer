@@ -27,7 +27,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);w
 #sub{font-size:17px;line-height:1.2;font-weight:800;flex:1}
 #clock{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tabs{border-bottom:3px solid var(--ink)}
-.tabs .in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-block:6px}
+.tabs .in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-block:6px}.tabs.two .in{grid-template-columns:1fr 1fr}
 .tabs button{min-height:44px;font-size:16px;line-height:1;border-width:3px;border-radius:22px;padding:0 4px}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 /* 練習の道 */
@@ -89,7 +89,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);w
 .day #memo{white-space:pre-line;font-weight:800}
 #out{min-height:62px;font-size:21px;line-height:1.2;grid-column:1/-1;background:#14130f;color:#fff;border-color:#14130f}
 #out.two2,#tocar.two2{grid-column:auto;font-size:19px}
-#news{display:block;width:100%;border-radius:0;border-width:0 0 3px;background:#ffd60a;color:#14130f;min-height:58px;font-size:18px;line-height:1.3}
+#news,#upd{display:block;width:100%;border-radius:0;border-width:0 0 3px;background:#ffd60a;color:#14130f;min-height:58px;font-size:18px;line-height:1.3}
 .src{display:inline-block;font-size:12px;line-height:1.2;font-weight:800;padding:2px 6px;border-radius:5px;border:2px solid var(--sub);color:var(--sub);margin-right:6px}
 .dr small s{margin-right:4px}.dr small b{color:var(--ink)}
 .step{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;margin-top:10px;font-weight:800;font-size:16px;line-height:1.3}
@@ -106,8 +106,8 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);w
 #then span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .day #hit small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tocar{grid-column:1/-1;min-height:62px;font-size:21px;background:#ffd60a;color:#14130f;border-color:#14130f}
-#dempty{padding-block:14px 24px}
-#dempty h2,#dl h2{font-size:24px;line-height:1.3;padding-bottom:8px;border-bottom:5px solid var(--or)}
+#dempty,#cempty,#cgot{padding-block:14px 24px}:is(#cempty,#cgot) p{font-size:17px;line-height:1.55;margin-top:10px}#cem,#cgm{font-weight:800}:is(#cem,#cgm):empty{display:none}.do{margin:8px 0 0;padding-left:1.5em;list-style:decimal;font-size:17px;line-height:1.55}.do li+li{margin-top:6px}:is(#cempty,#cgot) h3{font-size:19px;margin:20px 0 0}
+:is(#dempty,#cempty,#cgot) h2,#dl h2{font-size:24px;line-height:1.3;padding-bottom:8px;border-bottom:5px solid var(--or)}
 .stamp{display:inline-block;background:#ffd60a;color:#14130f;border:3px solid #14130f;border-radius:10px;padding:3px 12px;font-size:18px;font-weight:800;line-height:1.3}
 .pick{display:grid;gap:10px;margin:14px 0 20px}.pick button{min-height:66px;font-size:19px;line-height:1.25;padding:6px 10px}
 .pick button:first-child{background:var(--or);color:#14130f;border-color:#14130f}
@@ -253,7 +253,7 @@ button{--sh:light-dark(#a5a297,#5f626d);--dp:4px;box-shadow:0 var(--dp) 0 var(--
 button.dn,button:active{transform:translateY(var(--dp));box-shadow:0 0 0 var(--sh);filter:brightness(.88);transition-duration:0s}
 button:disabled,.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{box-shadow:none}
 .sw button{--sh:#a85200;--dp:3px}.tabs button,.chips button,#runs button,#rr button,#road button{--dp:3px}
-.row,#band,#news{--dp:0px}
+.row,#band,#news,#upd{--dp:0px}
 #hit{--sh:#9c4a00;--dp:8px}#hit.done{--sh:#5a2b00}#skip,#undo,#try,#out,#tocar{--dp:6px}#skip.go,#tocar{--sh:#a38600}
 #pad .in{padding-bottom:18px}
 #now{overflow:hidden}.big{position:relative}
@@ -285,11 +285,23 @@ button:disabled,.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{bo
 <header><div class="in"><h1>次に来る車と1日の予定</h1><div class="sw" id="sw" role="group" aria-label="車と1日の予定の切り替え"><button type="button" id="a-car" aria-pressed="true">車</button><button type="button" id="a-day" aria-pressed="false">1日の予定</button></div><span id="sub" hidden></span><span id="clock"></span></div></header>
 <nav class="tabs" id="tabs"><div class="in"><button type="button" id="t-next" data-v="next" aria-pressed="true">次の車</button><button type="button" id="t-log" data-v="log" aria-pressed="false">記録</button><button type="button" id="t-how" data-v="how" aria-pressed="false">使い方</button></div></nav>
 <section id="road" hidden aria-label="練習の道"><div class="in"><span id="rt"></span><button type="button" id="dlog">記録を見る</button><button type="button" id="quit">練習を終わる</button><div class="lane" id="lane" aria-hidden="true"><i></i><div id="car"></div></div></div></section>
-<button type="button" id="news" hidden></button>
+<button type="button" id="news" hidden></button><button type="button" id="upd" hidden>新しい版が届きました。押すと変わります</button>
 <main id="v-next">
 <button type="button" id="band" hidden><span class="in"><i></i><b></b><small></small><canvas id="bd-c" aria-hidden="true"></canvas></span></button>
 <section id="now"><div class="in"><div class="tr"><p id="tag"></p><button type="button" id="snd" aria-pressed="true"><span></span><small></small></button></div><div class="big"><div id="ring"><b><canvas id="no-c" aria-hidden="true"></canvas><span id="no"></span></b></div><div class="cd"><span id="lab"></span><canvas id="cd-c" aria-hidden="true"></canvas><span id="cd"></span></div></div><p id="name"></p><p id="memo"></p><p id="plan" hidden></p></div></section>
 <section id="then" aria-label="その次の車"><div class="in"><div id="n1"><small>その次</small><i></i><span></span><em></em></div><div id="n2"><small>3台目</small><i></i><span></span><em></em></div></div></section>
+<section id="cempty" class="in" hidden><h2>車のリストが、まだありません</h2>
+<div class="pick"><button type="button" id="c-try">見本の車で練習する</button><button type="button" id="c-imp">車のリストを入れる</button></div>
+<p id="cem" role="status"></p>
+<p>練習は、架空の車です。押しても、記録には残りません。</p>
+<h3>車のリストの入れ方</h3>
+<p id="cicon"><b>ホーム画面のアイコンで使う人は、アイコンで開いてから入れてください。</b>Safariで入れた物は、アイコンの方には入りません。</p>
+<ol class="do"><li><b>同じiPhoneの時</b>　もとの画面の「記録」で「電波なし版へ写す」を押す。ここへ戻って「車のリストを入れる」。</li><li><b>別のiPhoneの時</b>　「別のiPhoneへ渡す」を押して、出てきたアドレスを、このiPhoneへ送って開く。</li></ol></section>
+<section id="cgot" class="in" hidden><h2>車のリストが届きました</h2><p id="cgn"></p>
+<div class="pick"><button type="button" id="cg-copy">アイコンへ入れるために写す</button><button type="button" id="cg-use">このSafariで使う</button></div>
+<p id="cgm" role="status"></p>
+<ol class="do"><li>上の「写す」を押す。</li><li>ホーム画面のアイコンを開く。</li><li>「車」の画面で「車のリストを入れる」を押す。もう車が入っている時は「記録」の中にあります。</li></ol>
+<p>アイコンがまだ無ければ、先に共有ボタンから「ホーム画面に追加」。</p></section>
 <section id="dempty" class="in" hidden><h2>今日の予定は、まだありません</h2>
 <div class="pick"><button type="button" id="p-new">今日の予定を作る</button><button type="button" id="p-demo">見本の1日を早送りで見る</button><button type="button" id="p-use">見本を今日に入れて直す</button><button type="button" id="p-imp" hidden>写してきた予定と車を入れる</button></div>
 <p><span class="stamp">見本</span></p><p id="smpl"></p><ol id="smp"></ol></section>
@@ -302,7 +314,7 @@ button:disabled,.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{bo
 <div id="runs" role="group" aria-label="撮る場所の切り替え"></div>
 <label for="place" id="pl">場所の名前（書かなくてもOK）</label><input id="place" type="text" maxlength="30" autocomplete="off" enterkeyhint="done">
 <div class="two"><button type="button" id="copy">記録を写す</button><button type="button" id="newrun">次の場所で始める</button></div>
-<button type="button" id="cmove" class="mv" hidden>電波なし版へ写す</button><p id="cm" role="status"></p><textarea id="txt" readonly hidden aria-label="写す文"></textarea>
+<button type="button" id="cmove" class="mv" hidden>電波なし版へ写す</button><button type="button" id="cgive" class="mv" hidden>別のiPhoneへ渡す</button><button type="button" id="cimp2" class="mv" hidden>車のリストを入れる</button><p id="cm" role="status"></p><textarea id="txt" readonly hidden aria-label="写す文"></textarea>
 <p id="save" role="status"></p>
 <ul id="rows"></ul><div class="chips" id="rc" role="group" aria-label="クラス" hidden></div><ol id="rk" hidden></ol>
 <ul id="rn" hidden><li><b>出し方</b>通った時刻から、出走時刻を引いて比べています。スマホの時計がずれていても、差は変わりません。</li><li><b>1秒くらいの差は「ほぼ同じ」</b>指で押す分のずれがあるからです。順番は決められません。</li><li><b>この順位に入っていないもの</b>ペナルティ、出走の遅れ、ほかの区間のタイム。</li><li><b>合わなくなる時</b>途中で出走の順番や間隔が変わった時。出走表の時刻のまま計算しているためです。</li></ul></div></main>
@@ -323,7 +335,7 @@ button:disabled,.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{bo
 <h2>1日の予定</h2>
 <ul><li><b>上の「1日の予定」を押す</b>次の予定と、あと何分かが大きく出ます。時間になったら、その次の予定までの残りに変わります。</li><li><b>「済んだ」「とばす」「ひとつ戻す」</b>車の画面と同じです。押した時刻が残ります。</li><li><b>足す、直す、消す</b>「予定と記録」で。直す時は、その予定を押します。明日の分も先に作れます。</li><li><b>青・黄・赤の帯</b>青はまだ大丈夫、黄は片付けや支度の時間、赤の点滅は出る時刻。「着く時刻 − 移動時間 − 余裕」で出しています。出発したら「出た！」を押すと「移動中」に変わります。</li><li><b>移動時間が分からない時</b>締め切りまでの残り時間だけを出します。後から入れれば、色が付きます。</li><li><b>スイーパーが通るまで出られない場所</b>「出られる時刻」が入っていれば、間に合わないことを先に知らせます。</li><li><b>大会が遅れている時</b>「通った」の時刻が10分以上遅いと、後ろの予定を「見込み」でずらします。着く締め切りは動かしません。</li><li><b>安全の決まり</b>この画面には時刻しかありません。必ず、もとの資料を見てください。間に合わない時は、急がず次をとばします。</li><li><b>ラリーの車を撮る時間</b>足す時に印を付けると、その時間に「車の画面へ」が出ます。車の画面にも、次の予定が小さく出ます。</li><li><b>時間になっても、知らせは鳴りません</b>お知らせも届きません。画面を見て使う物です。1日は、夜中の2時で切り替わります。</li></ul>
 <h2>知っておくこと</h2>
-<ul><li><b>仮の順位</b>「記録」の「仮の順位」を押すと、ためた時刻から順位と先頭との差が出ます。撮った場所までの仮の物で、公式の結果ではありません。</li><li><b>秒読みは目安</b>出走時刻の差から出しています。遅れ、リタイア、順番の入れ替えは分かりません。</li><li><b>時刻は、このスマホの時計</b>カメラの時計とのずれは、最初に見ておくと後が楽です。</li><li id="net"><b>電波のない所へ行く前に開いておく</b>開いたままなら、通信なしで動く作りです。画面を閉じたり、ほかのアプリの後で読み込み直しになると、電波のある所まで開けません。</li><li><b>もしもの控え</b>先頭車を押したら「記録」を画面の写真に撮る。全部の車の目安の時刻が載っています。</li><li><b>画面が消えないように</b><span id="wl">「通った」を押すと、消えないようにできるか試します。</span></li></ul>
+<ul><li><b>仮の順位</b>「記録」の「仮の順位」を押すと、ためた時刻から順位と先頭との差が出ます。撮った場所までの仮の物で、公式の結果ではありません。</li><li><b>秒読みは目安</b>出走時刻の差から出しています。遅れ、リタイア、順番の入れ替えは分かりません。</li><li><b>時刻は、このスマホの時計</b>カメラの時計とのずれは、最初に見ておくと後が楽です。</li><li id="net"><b>電波のない所へ行く前に開いておく</b>開いたままなら、通信なしで動く作りです。画面を閉じたり、ほかのアプリの後で読み込み直しになると、電波のある所まで開けません。</li><li><b>別のiPhoneでも使う</b>「記録」の「別のiPhoneへ渡す」を押し、出てきたアドレスを自分に送って、もう1台で開きます。渡るのは車のリストだけです。押した記録と予定は渡りません。</li><li><b>もしもの控え</b>先頭車を押したら「記録」を画面の写真に撮る。全部の車の目安の時刻が載っています。</li><li><b>画面が消えないように</b><span id="wl">「通った」を押すと、消えないようにできるか試します。</span></li></ul>
 <h2>音と振動</h2>
 <ul><li><b>カチッという音</b>次の車の画面の「音あり」を押すと、消せます。撮影中は、映像に音が入るおそれがあります。iPhoneを消音にしている時は、鳴らない作りです。</li><li><b>ブルッという振動</b>「通った」「とばす」「ひとつ戻す」で、指を離した時に来ます。音なしにしていても来ます。<br><button type="button" id="vtg" aria-pressed="true"></button></li><li id="vt"><b>音と振動の試し</b>記録には残りません。何回押しても大丈夫です。<label class="vt">音と振動の試し<input type="checkbox" switch id="vib" aria-label="音と振動の試し"></label><p id="vm" role="status"></p></li></ul><p id="dg"></p></div></main>
 <script>
@@ -331,6 +343,7 @@ button:disabled,.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{bo
    cars=[ゼッケン, 選手, 出走, クラス] を出走順に。key は使い始めたら変えない。
    sample=架空の1日。[時刻, やること, {lim:着く締め切り, move:移動の分, car:車を撮る, free:出られる時刻, src:どこから, was:前の時刻}] */
 const TSUGI={list:{key:"empty",name:"",cars:[]},
+practice:{key:"practice",name:"",cars:[[1,"練習 一郎","9:00"],[2,"練習 二郎","9:01"],[7,"練習 三郎","9:02"],[12,"見本 花子","9:03"],[25,"見本 太郎","9:04"],[38,"見本 次郎","9:05"],[44,"架空 走","9:06"],[63,"架空 進","9:07"],[88,"架空 翼","9:08"],[105,"試し 春子","9:09"],[120,"試し 夏子","9:10"],[131,"試し 秋子","9:11"]]},
 sample:{label:"全部、架空の1日です。時刻も移動時間も、本物ではありません。",items:[["5:30","起きる"],["6:15","宿を出る",{src:"ホテル"}],["7:30","1か所目に着く",{lim:1,move:40,src:"セーフティ"}],["8:40","1か所目を撮る",{car:1,free:"9:45",src:"セーフティ"}],["11:20","2か所目に着く",{lim:1,move:40,src:"セーフティ"}],["12:30","2か所目を撮る",{car:1,free:"13:35",src:"セーフティ"}],["14:15","データのコピー"],["16:30","空港に着く",{lim:1,move:60,src:"飛行機"}],["17:45","飛行機に乗る",{src:"飛行機",was:"17:20"}]].map((x,i)=>({id:"s"+i,h:x[0],name:x[1],...x[2]}))}};
 </script>
 <script>
@@ -340,13 +353,16 @@ const PWA=document.documentElement?.hasAttribute?.("data-pwa")??false;let solo=P
 const okList=l=>l&&/^[a-z0-9-]{1,60}$/.test(l.key)&&typeof l.name==="string"&&Array.isArray(l.cars)&&l.cars.length&&l.cars.length<=300&&l.cars.every(c=>Array.isArray(c)&&Number.isInteger(c[0])&&typeof c[1]==="string"&&!/[<>&"]/.test(c[1]+(c[3]||""))&&/^\d{1,2}:[0-5]\d$/.test(c[2]));
 const LIST=(()=>{if(PWA)try{const l=JSON.parse(localStorage.getItem("tsugi-list")||"null");if(okList(l))return l}catch{}return TSUGI.list})();
 const $=i=>document.getElementById(i),KEY="tsugi-v1"+(PWA?"-"+LIST.key:"");
-const mm=s=>{const[a,b]=s.split(":");return a*60+ +b},C=LIST.cars.map((c,i)=>({i,no:c[0],name:c[1],st:c[2],cl:c[3]||"",off:(mm(c[2])-mm(LIST.cars[0][2]))*60000})),by=new Map(C.map(c=>[c.no,c]));
+const mm=s=>{const[a,b]=s.split(":");return a*60+ +b};
+let C=[],by=new Map(); // 今、画面に出している車。リストが空の時の練習だけ、架空の車に替える
+const useList=l=>{C=l.cars.map((c,i)=>({i,no:c[0],name:c[1],st:c[2],cl:c[3]||"",off:(mm(c[2])-mm(l.cars[0][2]))*60000}));by=new Map(C.map(c=>[c.no,c]));$("rows").replaceChildren()};useList(LIST);
 const p2=n=>String(n).padStart(2,"0"),J=t=>new Date(t+324e5),hms=t=>{const d=J(t);return d.getUTCHours()+":"+p2(d.getUTCMinutes())+":"+p2(d.getUTCSeconds())},hm=t=>{const d=J(t);return d.getUTCHours()+":"+p2(d.getUTCMinutes())},ymd=t=>{const d=J(t);return d.getUTCFullYear()+"/"+(d.getUTCMonth()+1)+"/"+d.getUTCDate()};
 const ms=x=>{const s=Math.max(0,Math.round(x/1000));return Math.floor(s/60)+":"+p2(s%60)};
 
 /* 場所ごとの記録。ops は押した順。n=ゼッケン k=p通った sとばした x取り消し t=時刻。ops から全部を計算し直す */
 const fresh=()=>({id:"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),list:LIST.key,place:"",at:Date.now(),rev:0,ops:[]});
-let S={runs:[fresh()],cur:""},demo=null,view="next",mode="time",sel=new Set(),open=null,lsOK=true;S.cur=S.runs[0].id;
+const ICON=!!(navigator.standalone||window.matchMedia?.("(display-mode: standalone)")?.matches);
+let inc=null,S={runs:[fresh()],cur:""},demo=null,view="next",mode="time",sel=new Set(),open=null,lsOK=true;S.cur=S.runs[0].id;
 const okRun=r=>r&&/^r[a-z0-9]+$/.test(r.id)&&r.list===LIST.key&&Array.isArray(r.ops);
 const clean=r=>({id:r.id,list:r.list,place:String(r.place||"").slice(0,30),at:+r.at||0,rev:+r.rev||0,ops:r.ops.filter(o=>o&&by.has(+o.n)&&"psx".includes(o.k)&&+o.t>0).map(o=>({n:+o.n,k:o.k,t:+o.t}))});
 const run=()=>demo||S.runs.find(r=>r.id===S.cur)||S.runs[0];
@@ -456,9 +472,9 @@ const flash=t=>{const h=$("hit");h.classList.add("done");h.children[0].textConte
 $("hit").addEventListener("click",()=>{const n=Date.now();if(n-(tap.h||0)<900)return;tap.h=n;noSleep();if(app==="day"){const d=today(),c=d&&dcalc(d).left[0];if(!c)return go("log");const t=pressed(dclock),g=plate();dact(d,c.id,"p",t);flash(hm(t));swap("hit","p",g);return}const q=calc(run());if(q.pos>=C.length)return go("log");const t=pressed(clock),g=plate();act(C[q.pos].no,"p",t);flash(hms(t));swap("hit","p",g)});
 $("skip").addEventListener("click",()=>{const n=Date.now();if(n-(tap.s||0)<600)return;tap.s=n;doneT=0;if(app==="day"){const d=today(),c=d&&dcalc(d).left[0];if(c){const g=plate();dact(d,c.id,"s");swap("skip","s",g)}return}const q=calc(run());if(q.pos<C.length){const g=plate();act(C[q.pos].no,"s");swap("skip","s",g)}});
 $("undo").addEventListener("click",()=>{const n=Date.now();if(n-(tap.u||0)<400)return;if(app==="day"){const d=today();if(!d?.ops.length)return;tap.u=n;tap.h=0;const g=plate();d.ops.pop();doneT=0;dkeep(d);draw();swap("undo","u",g);return}if(!run().ops.length)return;tap.u=n;tap.h=0;const g=plate();run().ops.pop();doneT=0;keep();draw();swap("undo","u",g)});
-$("try").addEventListener("click",()=>{mode="time";demo={id:"demo",ops:[],place:"",at:Date.now(),v0:Date.now(),r0:Date.now(),sp:10};go("next");loop()});
+const practice=()=>{if(!LIST.cars.length)useList(TSUGI.practice);mode="time";demo={id:"demo",ops:[],place:"",at:Date.now(),v0:Date.now(),r0:Date.now(),sp:10};go("next");loop()};$("try").addEventListener("click",practice);$("c-try").addEventListener("click",practice);
 $("dlog").addEventListener("click",()=>go(view==="log"?"next":"log"));
-$("quit").addEventListener("click",()=>{demo=null;ddemo=null;dopen=ed=null;mode="time";doneT=0;go("next")});
+$("quit").addEventListener("click",()=>{if(demo&&!LIST.cars.length)useList(LIST);demo=null;ddemo=null;dopen=ed=null;mode="time";doneT=0;go("next")});
 /* 練習で車が来る時刻。6台目は来ない */
 const NOSHOW=5,arr=c=>demo.v0+45000+c.off+((c.i*7)%11-5)*1000;
 
@@ -468,13 +484,13 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 addEventListener("online",()=>{push();pull()});setInterval(()=>{if(dirty.size||ddirty.size)push()},20000);
 
 /* 描く */
-const go=v=>{view=v;open=null;doneT=0;for(const x of ["next","log","how"]){$("v-"+x).hidden=x!==v||(x==="log"&&app==="day");$("t-"+x).setAttribute("aria-pressed",String(x===v))}$("v-day").hidden=!(v==="log"&&app==="day");scrollTo(0,0);draw()};
+const go=v=>{if(v==="log"&&app==="car"&&(!C.length||inc))v="next";view=v;open=null;doneT=0;for(const x of ["next","log","how"]){$("v-"+x).hidden=x!==v||(x==="log"&&app==="day");$("t-"+x).setAttribute("aria-pressed",String(x===v))}$("v-day").hidden=!(v==="log"&&app==="day");scrollTo(0,0);draw()};
 const setApp=a=>{app=a;dsel=dopen=ed=null;try{localStorage.setItem("tsugi-app",a)}catch{}go(view==="how"?"next":view)};
 $("a-car").addEventListener("click",()=>setApp("car"));$("a-day").addEventListener("click",()=>setApp("day"));$("tocar").addEventListener("click",()=>{if(ddemo)return dsay("早送りの間は行けません。");view="next";setApp("car")});
 for(const x of ["next","log","how"])$("t-"+x).addEventListener("click",()=>go(x));
 const set=(e,s)=>{if(e.textContent!==s)e.textContent=s};drawSnd();drawVib();
 /* 大きな数字を枠の中に描く。描く字と同じ物で幅を測り、枠に合わせて縮めてから描くので、字がどう大きくなってもはみ出さない */
-const VER="1230-2300b",FF='-apple-system,system-ui,"Helvetica Neue","Hiragino Sans",sans-serif',done=new Map(),info={};
+const VER="1230-2340",FF='-apple-system,system-ui,"Helvetica Neue","Hiragino Sans",sans-serif',done=new Map(),info={};
 const CUT={"通ったら押す":4,"先頭車を待つ":4,"おつかれさまでした":4,"最後の予定":3,"リスト待ち":3,"今すぐ出る":3};
 const lines=s=>{const k=CUT[s]||(/時間\d/.test(s)?s.indexOf("時間")+2:0);return k?[s.slice(0,k),s.slice(k)]:[s]};
 const paint=(id,s,o={})=>{const c=$(id);try{const W=c.clientWidth,H=c.clientHeight;if(!(W>0&&H>0))return;const D=Math.min(4,window.devicePixelRatio||1),col=getComputedStyle(c).color,now=Date.now(),key=[s,W,H,D,col].join("|"),old=done.get(id);if(old&&old.key===key&&now-old.at<3000)return;done.set(id,{key,at:now});
@@ -486,9 +502,8 @@ const fitNow=()=>{paint("no-c",$("no").textContent,{w:900,one:true});paint("cd-c
 /* 崩れた時に、写真1枚で原因が分かるように */
 const diag=()=>{try{const s=document.createElement("span");s.textContent="国国国国国";s.style.cssText="position:absolute;visibility:hidden;white-space:nowrap;font-size:20px;letter-spacing:0";document.body.append(s);const w=s.getBoundingClientRect().width,f=parseFloat(getComputedStyle(s).fontSize);s.remove();set($("dg"),"版 "+VER+"・画面 "+innerWidth+"×"+innerHeight+"・細かさ "+(window.devicePixelRatio||1)+"・字の倍率 "+(w/100).toFixed(2)+"（計算 "+(f/20).toFixed(2)+"）・ゼッケン "+(info["no-c"]||"-")+"・秒読み "+(info["cd-c"]||"-")+"・音 "+(snd?"あり":"なし")+"／仕組み "+(ac?({running:"動作中",suspended:"休み",interrupted:"中断"})[ac.state]||ac.state:"まだ")+"／"+rings+"回・振動 "+(!canVib?"非対応":vib?"あり":"なし"))}catch{}};
 addEventListener("resize",()=>done.clear());addEventListener("pageshow",()=>done.clear());
-const drawNext=()=>{const r=run(),q=calc(r),t=clock(),c=C[q.pos],eta=c&&q.eta(c),d=eta==null?null:eta-t;let cls="",tag="次に来る車",lab="あと",cd="",w=false,memo=demo?"車が黄色い線に来たら「通った」":LIST.name+"・秒読みは目安です";
- if(!C.length){tag="車のリストが、まだありません";lab="";cd="リスト待ち";w=true;memo="リストが入ると、次の車が出ます"}
- else if(!c){tag="全部おわりました";lab="";cd="おつかれさまでした";w=true;memo="時刻は「記録」にあります"}
+const drawNext=()=>{if(!C.length||inc)return;const r=run(),q=calc(r),t=clock(),c=C[q.pos],eta=c&&q.eta(c),d=eta==null?null:eta-t;let cls="",tag="次に来る車",lab="あと",cd="",w=false,memo=demo?"車が黄色い線に来たら「通った」":LIST.name+"・秒読みは目安です";
+ if(!c){tag="全部おわりました";lab="";cd="おつかれさまでした";w=true;memo="時刻は「記録」にあります"}
  else if(d==null){tag=q.pos?"次に来る車":"いちばん最初に来る車";lab="";cd=q.pos?"通ったら押す":"先頭車を待つ";w=true;memo="押すと、次の車の秒読みが始まります"}
  else if(d<=-15000){cls="late";tag="まだ来ていません";lab="目安から";cd="+"+ms(-d);memo=d<=-45000?"来なければ「とばす」":"遅れているかもしれません"}
  else if(d<=10000){cls="hot";tag="もう来ます";cd=d<=0?"いま":ms(d);lab=d<=0?"目安では":"あと"}
@@ -574,12 +589,25 @@ $("dback").addEventListener("click",()=>{const d=gone&&D[gone.id];if(!d)return;d
 $("dreuse").addEventListener("click",()=>{const d=shown(),td=todayId(),to=d.id===td?addDay(td,1):td;if(D[to]?.items.length)return dsay(dname(to)+"には、もう予定があります。");dkeep({...blank(to),rev:D[to]?.rev||0,mg:d.mg,pk:d.pk,items:d.items.map(i=>({...i,id:newId(),was:""}))});dsel=to;dopen=ed=null;draw();scrollTo(0,0);dsay(dname(to)+"に入れました。")});
 $("dcopy").addEventListener("click",async()=>{const d=shown(),q=dcalc(d),b=$("dtxt"),t=[dname(d.id).replace(/^.. /,"")+"の予定と記録","予定,やること,済んだ時刻",...q.l.map(i=>{const o=q.m.get(i.id);return[i.h,i.name.replaceAll(",","、"),o?o.k==="p"?hm(o.t):"とばした":""].join(",")})].join("\n");b.value=t;b.hidden=false;try{await navigator.clipboard.writeText(t);dsay("写しました。メモやチャットに貼り付けられます。")}catch{dsay("自動では写せませんでした。下の文を長押しして写してください。");b.focus();b.select()}});
 const drawSmp=()=>{set($("smpl"),smp.label);$("smp").replaceChildren(...sample().map(x=>{const l=el("li"),s=el("span","",x.name+" ");if(x.src!=="自分")s.append(el("span","src",x.src));l.append(el("i","",x.h),s);return l}))};drawSmp();
+$("upd").addEventListener("click",()=>location.reload());
 const okSmp=x=>x&&typeof x.label==="string"&&Array.isArray(x.items)&&x.items.length&&x.items.every(i=>/^[a-z0-9]+$/.test(i.id)&&okH(String(i.h)));
 /* 電波なし版へ予定を渡す。中身はサイトに置かず、写して貼るだけ。OFF に置き場所を入れると「写す」ボタンが出る */
-const OFF="https://katotaku7.github.io/color-timer/",pack=d=>"TSUGI1:"+btoa(Array.from(new TextEncoder().encode(JSON.stringify({day:d.items.length?{...d,ops:[]}:null,list:C.length?LIST:null})),c=>String.fromCharCode(c)).join("")),unpack=s=>{const m=/TSUGI1:([A-Za-z0-9+/=]+)/.exec(s||"");if(!m)return null;try{const x=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)))),r={day:okDay(x.day)?cleanDay(x.day):null,list:okList(x.list)?x.list:null};return r.day||r.list?r:null}catch{return null}};
-const bring=s=>{const u=unpack(s);if(!u)return false;const d=u.day;if(u.list&&u.list.key!==LIST.key){try{localStorage.setItem("tsugi-list",JSON.stringify(u.list));if(d)localStorage.setItem("tsugi-app","day")}catch{}if(d&&!D[d.id]?.items.length)dkeep(d);location.reload();return true}if(!d){dsay("リストは、もう入っています。");return true}const o=D[d.id];if(o?.items.length){news[d.id]=d;takeNews()}else dkeep(d);dsel=d.id;go("log");dsay(dname(d.id)+"の予定を入れました。");return true};
+const OFF="https://katotaku7.github.io/color-timer/",pack=d=>"TSUGI1:"+btoa(Array.from(new TextEncoder().encode(JSON.stringify({day:d?.items.length?{...d,ops:[]}:null,list:LIST.cars.length?LIST:null})),c=>String.fromCharCode(c)).join("")),unpack=s=>{const m=/TSUGI1:([A-Za-z0-9+/=_-]+)/.exec(s||"");if(!m)return null;try{const x=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)))),r={day:okDay(x.day)?cleanDay(x.day):null,list:okList(x.list)?x.list:null};return r.day||r.list?r:null}catch{return null}};
+const bring=(s,car,say=dsay)=>{const u=unpack(s);if(!u)return false;const d=u.day;if(u.list&&u.list.key!==LIST.key){try{localStorage.setItem("tsugi-list",JSON.stringify(u.list));if(car||d)localStorage.setItem("tsugi-app",car?"car":"day")}catch{}if(d&&!D[d.id]?.items.length)dkeep(d);location.reload();return true}if(car||!d){say("このリストは、もう入っています。");return true}const o=D[d.id];if(o?.items.length){news[d.id]=d;takeNews()}else dkeep(d);dsel=d.id;go("log");dsay(dname(d.id)+"の予定を入れました。");return true};
 $("p-imp").hidden=!PWA;for(const i of ["dmove","cmove"])$(i).hidden=!OFF||PWA;
 $("p-imp2").hidden=!PWA;for(const i of ["p-imp","p-imp2"])$(i).addEventListener("click",async()=>{let s="";try{s=await navigator.clipboard.readText()}catch{}if(!bring(s)){go("log");dsay("写した予定が見つかりませんでした。もとの画面で「電波なし版へ写す」を押してから、もう一度。")}});
+const csay=s=>set($("cem"),s);
+for(const[i,say]of[["c-imp",csay],["cimp2",s=>note(s)]])$(i).addEventListener("click",async()=>{let s="";try{s=await navigator.clipboard.readText()}catch{}const u=unpack(s);if(!u?.list)return say("写した車のリストが見つかりませんでした。先に「写す」を押してから、もう一度。");bring(s,true,say)});
+/* 別のiPhoneへは、車のリストだけをアドレスの#の後ろに入れて渡す。#の後ろは、開いた先のサイトには送られない */
+const giveURL=()=>OFF+"#"+pack(null).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+$("cgive").hidden=!OFF;$("cimp2").hidden=!PWA;$("cicon").hidden=ICON;
+$("cgive").addEventListener("click",async()=>{if(demo)return note("練習の間は渡せません。");const url=giveURL();if(navigator.share)try{await navigator.share({url});note("もう1台のiPhoneで、届いたアドレスを開いてください。");return}catch(e){if(e?.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(url);note("アドレスを写しました。メールなどに貼って自分に送り、もう1台のiPhoneで開いてください。")}catch{$("txt").value=url;$("txt").hidden=false;note("自動では写せませんでした。下の文を長押しして写してください。")}});
+if(PWA)inc=unpack(location.hash)?.list||null;if(inc)set($("cgn"),[inc.name,inc.cars.length+"台"].filter(Boolean).join("・"));
+const gsay=s=>set($("cgm"),s);
+$("cg-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("TSUGI1:"+/TSUGI1:([A-Za-z0-9+/=_-]+)/.exec(location.hash)[1]);gsay("写しました。次は、ホーム画面のアイコンを開きます。")}catch{gsay("写せませんでした。もう一度押してください。")}});
+$("cg-use").addEventListener("click",()=>{const s=location.hash;try{history.replaceState(null,"",location.pathname)}catch{}inc=null;bring(s,true,()=>go("next"))});
+addEventListener("hashchange",()=>{if(/TSUGI1:/.test(location.hash))location.reload()});
 for(const[i,say,box]of[["dmove",s=>dsay(s),"dtxt"],["cmove",s=>note(s),"txt"]])$(i).addEventListener("click",async()=>{if(ddemo||demo)return say("練習の間は写せません。");const t=pack(i==="dmove"?shown():today()||blank(todayId()));try{await navigator.clipboard.writeText(t);say("予定と車を写しました。電波なし版を開いて「写してきた予定と車を入れる」を押してください。")}catch{$(box).value=t;$(box).hidden=false;say("自動では写せませんでした。下の文を長押しして写してください。")}});
 $("p-new").addEventListener("click",()=>{dsel=null;go("log")});
 $("p-use").addEventListener("click",()=>{const id=todayId();dkeep({...blank(id),rev:D[id]?.rev||0,items:sample().map(i=>({...i,id:newId()}))});dsel=null;go("log");dsay("見本を今日に入れました。予定を押すと、直せます。消せます。")});
@@ -611,7 +639,7 @@ const drawRank=()=>{const rs=picked(),a=ranking(rs),max=Math.max(1,a.at(-1)?.gap
  set($("rh").children[1],(rs.length>1?rs.length+"か所のタイムを足しました。全部の場所で通った車だけです。":"この場所までのタイムです。")+"公式の結果ではありません。"+(odd>2?"順番がちがう車が"+odd+"台あります。出走の順番が変わったなら、この順位は合いません。":""));
  $("rr").hidden=can.length<2;$("rr").children[1].replaceChildren(...can.map(x=>{const b=document.createElement("button");b.type="button";b.dataset.k=x.id;b.setAttribute("aria-pressed",String(rs.includes(x)));b.textContent=runName(x);return b}));
  set($("rr").children[0],rs.length>1?"タイムを足す場所（同じ区間の2か所は足さない）":"ほかの場所も押すと、タイムを足せます");
- const has=[...new Set(ranking(rs,true).map(r=>r.c.cl))].filter(Boolean);$("rc").replaceChildren(...(has.length<2&&!cls?[]:["",...LIST.cars.map(c=>c[3]).filter((x,i,l)=>l.indexOf(x)===i&&has.includes(x))]).map(x=>{const b=document.createElement("button");b.type="button";b.dataset.c=x;b.setAttribute("aria-pressed",String(x===cls));b.textContent=x||"全部";return b}));
+ const has=[...new Set(ranking(rs,true).map(r=>r.c.cl))].filter(Boolean);$("rc").replaceChildren(...(has.length<2&&!cls?[]:["",...C.map(c=>c.cl).filter((x,i,l)=>l.indexOf(x)===i&&has.includes(x))]).map(x=>{const b=document.createElement("button");b.type="button";b.dataset.c=x;b.setAttribute("aria-pressed",String(x===cls));b.textContent=x||"全部";return b}));
  $("rk").innerHTML=a.length<2?"":a.map((r,i)=>`<li class="${i<3?"t":""}"><i>${i+1}<u>位</u></i><span><b class="z" aria-label="ゼッケン${r.c.no}番">${r.c.no}</b>${r.c.name}</span><em>${i?gapS(r.gap):"先頭"}</em><p aria-hidden="true"><span style="width:${Math.max(i?2:0,Math.round(r.gap/max*100))}%"></span></p>${r.near||r.odd?`<div>${r.near?"<small>上の車とほぼ同じ</small>":""}${r.odd?'<small class="o">通った順番がちがう</small>':""}</div>`:""}</li>`).join("")};
 const drawLog=()=>{const k=mode==="rank";for(const i of ["sum","rows","save"])$(i).hidden=k;for(const i of ["rh","rr","rc","rk","rn"])$(i).hidden=!k;
  $("m-time").setAttribute("aria-pressed",String(!k));$("m-rank").setAttribute("aria-pressed",String(k));
@@ -620,7 +648,7 @@ const drawLog=()=>{const k=mode==="rank";for(const i of ["sum","rows","save"])$(
 const top1=()=>{if(view==="next")drawBand();const nw=news[todayId()]||Object.values(news)[0];$("news").hidden=!nw||!!demo||!!ddemo;if(nw)set($("news"),"新しい予定が届いています（"+stamp(nw.asof)+"）。押すと入れ替わります");set($("clock"),ddemo?hm(dclock()):hms(clock()))};
 const draw=()=>{const de=!!(demo||ddemo),dy=app==="day";$("road").hidden=$("tabs").hidden=false;$(de?"tabs":"road").hidden=true;$("lane").hidden=!demo;$("rt").textContent=ddemo?"見本を早送り中。1時間が20秒":"練習中。10倍の早さ";
  if(view!=="next")document.body.classList.remove("hasband");$("sw").hidden=de;$("sub").hidden=!de;set($("sub"),ddemo?"見本の1日":"車の練習");$("a-car").setAttribute("aria-pressed",String(!dy));$("a-day").setAttribute("aria-pressed",String(dy));
- set($("t-next"),dy?"次の予定":"次の車");set($("t-log"),dy?"予定と記録":"記録");document.body.classList.toggle("day",dy);document.body.classList.toggle("demo",!!demo);if(!dy){$("dempty").hidden=true;for(const i of ["now","then","pad"])$(i).hidden=false}set($("dlog"),view==="log"?(dy?"予定に戻る":"車に戻る"):"記録を見る");top1();if(view==="next")dy?drawDay():drawNext();else if(view==="log")dy?drawDayLog():drawLog();else diag()};
+ set($("t-next"),dy?"次の予定":"次の車");set($("t-log"),dy?"予定と記録":"記録");document.body.classList.toggle("day",dy);document.body.classList.toggle("demo",!!demo);const no=!dy&&(!C.length||!!inc);$("cempty").hidden=!no||!!inc;$("cgot").hidden=!no||!inc;$("t-log").hidden=no;$("tabs").classList.toggle("two",no);if(!dy){$("dempty").hidden=true;for(const i of ["now","then","pad"])$(i).hidden=no}set($("dlog"),view==="log"?(dy?"予定に戻る":"車に戻る"):"記録を見る");top1();if(view==="next")dy?drawDay():drawNext();else if(view==="log")dy?drawDayLog():drawLog();else diag()};
 const loop=()=>{if(!demo)return;const t=clock();let b=null;for(const c of C){if(c.i===NOSHOW)continue;const x=(t-arr(c))/22000;if(Math.abs(x)<1){b=[c,x];break}}
  const e=$("car"),W=e.parentNode.clientWidth||360;e.style.visibility=b?"":"hidden";if(b){set(e,String(b[0].no));e.style.transform=`translateX(${Math.round(W/2-42-b[1]*(W/2+50))}px)`}
  if(view==="next")drawNext();requestAnimationFrame(loop)};
@@ -648,12 +676,12 @@ $("copy").addEventListener("click",async()=>{const t=mode==="rank"?rankText():te
 try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&Array.isArray(x.runs)){const rs=x.runs.filter(okRun).map(clean);if(rs.length){S={runs:rs,cur:rs.some(r=>r.id===x.cur)?x.cur:rs.at(-1).id};for(const r of rs)if(r.rev)dirty.add(r.id);
  const l=run().ops.at(-1);if(l&&Date.now()-l.t>432e5){const f=fresh();S.runs.push(f);S.cur=f.id}}}}catch{lsOK=false} // 12時間たっていたら新しい記録から
 if(PWA){const n=$("net");n.innerHTML="<b>電波なしの準備</b><span></span>";const say=s=>set(n.children[1],s);say("準備しています。電波のある所で、このまま少し待ってください。");
- (async()=>{try{await navigator.storage?.persist?.()}catch{}try{await navigator.serviceWorker.register("./sw.js");await navigator.serviceWorker.ready;if(!(await caches.match("./index.html")))throw 0;say("できました。電波がなくても、閉じても、また開けます。")}catch{say("まだできていません。電波のある所で、開き直してください。")}})()}
+ (async()=>{try{await navigator.storage?.persist?.()}catch{}try{const had=!!navigator.serviceWorker.controller,reg=await navigator.serviceWorker.register("./sw.js");navigator.serviceWorker.addEventListener?.("controllerchange",()=>{if(had)$("upd").hidden=false});document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg?.update?.()?.catch?.(()=>{})});await navigator.serviceWorker.ready;if(!(await caches.match("./index.html")))throw 0;say("できました。電波がなくても、閉じても、また開けます。")}catch{say("まだできていません。電波のある所で、開き直してください。")}})()}
 local();
 try{const x=JSON.parse(localStorage.getItem(DK)||"null");if(x)for(const d of Object.values(x))if(okDay(d)){D[d.id]=cleanDay(d);if(d.rev)ddirty.add(d.id)}}catch{dlsOK=false}
 try{const x=JSON.parse(localStorage.getItem("tsugi-smp")||"null");if(okSmp(x)){smp={label:x.label,items:x.items.map(cleanItem)};drawSmp()}}catch{}
-try{if(localStorage.getItem("tsugi-app")==="day")app="day"}catch{}
-if(!C.length){app="day";$("a-car").hidden=true}
+let was=null;try{was=localStorage.getItem("tsugi-app")}catch{}if(was==="day"||!was&&!C.length&&D[todayId()]?.items.length)app="day"; // 車が空で今日の予定がある人は、予定から
+if(inc)app="car";
 go("next");
 window.claude?.hot?.snapshot?.(()=>({S,D,app,view:demo||ddemo?"next":view,dsel,f:[$("dt").value,$("dn").value,$("dc").checked,dmove]}));
 window.claude?.hot?.ready?.(d=>{if(d?.S?.runs)merge(d.S.runs);if(d?.D)dmerge(Object.values(d.D));if(d?.f){$("dt").value=d.f[0];$("dn").value=d.f[1];$("dc").checked=!!d.f[2];setMove(d.f[3])}if(d?.app==="day"||d?.app==="car")app=d.app;if(d?.dsel)dsel=d.dsel;go(["next","log","how"].includes(d?.view)?d.view:view)});
