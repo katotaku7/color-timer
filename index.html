@@ -281,6 +281,28 @@ button:disabled,.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{bo
 .vt.dn{filter:brightness(.85)}#vtg{min-height:56px;margin-top:10px;font-size:17px;padding:4px 16px}#vtg[aria-pressed=false]{background:#77746a;color:#fff}
 .mv{width:100%;min-height:62px;margin-top:12px;font-size:19px}
 #vm{margin-top:8px;font-size:15px;font-weight:800;min-height:24px}
+/* 曲に合わせる練習 */
+#song{position:fixed;inset:0;z-index:20;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+#song>*{flex:none}#sg-h{background:var(--or);color:#14130f;padding:6px 12px;display:flex;align-items:center;gap:10px;min-height:56px}#sg-h b{flex:1;font-size:19px;font-weight:800;line-height:1.25}#sg-x{min-height:44px;font-size:16px;padding:0 14px;border-radius:22px;border-width:3px;background:#fff;color:#14130f;border-color:#14130f}
+.sgp{padding:16px 12px 24px;max-width:640px;width:100%;margin-inline:auto}.sgp h2{font-size:24px;line-height:1.3;padding-bottom:8px;border-bottom:5px solid var(--or)}.sgp p{font-size:17px;line-height:1.55;margin-top:10px}#sg-m{font-weight:800}#sg-m:empty{display:none}
+#sg-run{flex:1 0 auto;display:flex;flex-direction:column}
+#sg-lane{position:relative;height:clamp(92px,15vh,128px);background:#3a3d45;overflow:hidden;border-block:4px dashed #ffd60a}
+#sg-lane>i{position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:#ffd60a}#sg-lane.hit>i{background:#fff;width:14px;margin-left:-7px}
+#sg-lane small{position:absolute;top:4px;color:#fff;font-size:14px;font-weight:800;line-height:1.2}#sg-lane small:nth-of-type(1){left:10px}#sg-lane small:nth-of-type(2){right:10px}
+.sgc{position:absolute;left:50%;bottom:10px;width:104px;height:54px;margin-left:-52px;background:#fff;color:#14130f;border:5px solid #14130f;border-radius:26px 12px 9px 9px;display:grid;place-content:center;font:900 30px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;will-change:transform;visibility:hidden}
+.sgc.look{background:#b9b7ae}.sgc.sud{background:#1447e6;color:#fff;border-color:#ffd60a}#sg-v.ng{background:#d81427;color:#fff;border-radius:14px}#sg-v.sud{background:#1447e6;color:#fff;border-radius:14px;animation:sgsd .3s 5}@keyframes sgsd{50%{background:#ffd60a;color:#14130f}}#sg-h b em{font-style:normal;font-size:26px;font-variant-numeric:tabular-nums;margin-left:6px}@media(prefers-reduced-motion:reduce){#sg-v.sud{animation:none}}#sg-mark{background:none;border:5px dashed #ff8c96;color:#ff8c96}#sg-mark.ok{background:var(--or);border:5px solid #14130f;color:#14130f}
+#sg-k{display:block;width:100%;height:clamp(96px,15vh,124px);margin-top:8px;color:var(--ink);border:0 solid light-dark(#d14e00,#ff8a1f)}#sg-ly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@keyframes sgl{to{background-position:-80px 0}}#sg-lane.so{background:repeating-linear-gradient(90deg,#3a3d45 0 40px,#5b5f6b 40px 80px);background-size:80px 100%;animation:sgl .667s linear infinite}@media(prefers-reduced-motion:reduce){#sg-lane.so{animation:none}}
+#sg-nx{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:8px 12px;border-block:3px solid var(--ink);margin-top:8px}
+#sg-no{min-width:92px;height:70px;border:5px solid var(--ink);border-radius:14px;background:#fff;color:#14130f;display:grid;place-content:center;font:900 38px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;padding:0 8px}
+#sg-na{font-size:22px;font-weight:800;line-height:1.25}#sg-cd{font:900 34px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right;white-space:nowrap}
+#sg-v{font-size:26px;font-weight:800;line-height:1.25;text-align:center;min-height:1.25em;margin:12px 12px 0}#sg-v.ok{background:var(--or);color:#14130f;border-radius:14px}
+.sgr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:10px 12px;list-style:none;margin:0}.sgr li{border:3px solid var(--ink);border-radius:10px;text-align:center;padding:3px 0 4px;line-height:1.15;font-size:13px;font-weight:800;min-height:48px}#sg-r2{grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:0}.sgr b{display:block;font:900 20px/1.2 -apple-system,"Helvetica Neue",Arial,sans-serif}.sgr .ok{background:var(--or);color:#14130f;border-color:#14130f}.sgr .no{opacity:.55;border-style:dashed}
+#sg-run .pb{margin:auto 12px 16px}#sghit{min-height:112px;border-radius:26px;border-color:#14130f;background:var(--or);color:#14130f;font-size:40px;line-height:1.1;--sh:#9c4a00;--dp:8px}@keyframes sgz{0%{background:#fff}45%{background:#ffd60a}100%{background:#ff8a1f}}#sghit.zap{animation:sgz .38s ease-out}
+#song .sgp :is(.pick) button{line-height:1.3}#sg-lv button small{display:block;font-size:14px;font-weight:700}#sg-lv button:disabled{background:none;color:var(--ink);border-style:dashed}.sgp h3{font-size:20px;margin:22px 0 0}.sgp label{display:block;font-size:15px;font-weight:800;margin-top:6px}#sg-nm{width:100%;margin-top:4px}
+#sg-sum{font-size:20px!important;font-weight:800;text-align:center;line-height:1.2!important}#sg-sum b{display:block;font:900 72px/1.1 -apple-system,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}#sg-ten{font-weight:800;text-align:center}
+.rt{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums}.rt th,.rt td{padding:7px 4px;border-bottom:2px solid var(--rule);text-align:center;font-weight:800}.rt :is(th,td):first-child{text-align:left}#sg-cr{font-size:14px!important;color:var(--sub)}#sg-cr:empty,#sg-rs:empty{display:none}.rkb details{margin-top:14px}.rkb summary{font-weight:800;font-size:15px;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--sub)}.rkb ol{list-style:none;margin:8px 0 0;padding:0}.rkb li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 6px;border-bottom:2px solid var(--rule);font-weight:800;line-height:1.25}.rkb li i{font-style:normal;font-size:18px;min-width:2.6em}.rkb li span{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkb li em{font-style:normal;font-size:22px;font-variant-numeric:tabular-nums}.rkb li small{grid-column:2/-1;font-size:13px;color:var(--sub);font-weight:700}
+.rkb li.me{background:#ffd60a;color:#14130f;border:4px solid #14130f;border-radius:12px;animation:rkb 1s 6}.rkb li.me small{color:#14130f}@keyframes rkb{50%{background:#ff8a1f}}@media(prefers-reduced-motion:reduce){.rkb li.me{animation:none}#sghit.zap{animation:none}}
+@media(max-height:660px){#sghit{min-height:84px}#sg-k{height:84px}#sg-no{height:56px;font-size:30px}.sgr li{min-height:44px}}
 </style></head><body>
 <header><div class="in"><h1>次に来る車と1日の予定</h1><div class="sw" id="sw" role="group" aria-label="車と1日の予定の切り替え"><button type="button" id="a-car" aria-pressed="true">車</button><button type="button" id="a-day" aria-pressed="false">1日の予定</button></div><span id="sub" hidden></span><span id="clock"></span></div></header>
 <nav class="tabs" id="tabs"><div class="in"><button type="button" id="t-next" data-v="next" aria-pressed="true">次の車</button><button type="button" id="t-log" data-v="log" aria-pressed="false">記録</button><button type="button" id="t-how" data-v="how" aria-pressed="false">使い方</button></div></nav>
@@ -291,7 +313,7 @@ button:disabled,.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{bo
 <section id="now"><div class="in"><div class="tr"><p id="tag"></p><button type="button" id="snd" aria-pressed="true"><span></span><small></small></button></div><div class="big"><div id="ring"><b><canvas id="no-c" aria-hidden="true"></canvas><span id="no"></span></b></div><div class="cd"><span id="lab"></span><canvas id="cd-c" aria-hidden="true"></canvas><span id="cd"></span></div></div><p id="name"></p><p id="memo"></p><p id="plan" hidden></p></div></section>
 <section id="then" aria-label="その次の車"><div class="in"><div id="n1"><small>その次</small><i></i><span></span><em></em></div><div id="n2"><small>3台目</small><i></i><span></span><em></em></div></div></section>
 <section id="cempty" class="in" hidden><h2>車のリストが、まだありません</h2>
-<div class="pick"><button type="button" id="c-try">見本の車で練習する</button><button type="button" id="c-imp">車のリストを入れる</button></div>
+<div class="pick"><button type="button" id="c-song">曲に合わせて練習する</button><button type="button" id="c-try">見本の車で練習する</button><button type="button" id="c-imp">車のリストを入れる</button></div>
 <p id="cem" role="status"></p>
 <p>練習は、架空の車です。押しても、記録には残りません。</p>
 <h3>車のリストの入れ方</h3>
@@ -307,6 +329,17 @@ button:disabled,.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{bo
 <p><span class="stamp">見本</span></p><p id="smpl"></p><ol id="smp"></ol></section>
 <div id="pad"><div class="in"><button type="button" id="tocar" hidden>車の画面へ ▶</button><button type="button" id="out" hidden></button><button type="button" id="try">早送りで<br>練習する</button><div class="pb"><button type="button" id="undo"><span>ひとつ戻す</span><small></small></button><input type="checkbox" switch class="hap" data-for="undo" tabindex="-1" aria-hidden="true"></div><div class="pb"><button type="button" id="skip">とばす<small>来なかった時</small></button><input type="checkbox" switch class="hap" data-for="skip" tabindex="-1" aria-hidden="true"></div><div class="pb wide"><button type="button" id="hit"><small></small><span></span></button><input type="checkbox" switch class="hap" data-for="hit" tabindex="-1" aria-hidden="true"></div></div></div>
 </main>
+<section id="song" role="dialog" aria-label="練習" hidden><div id="sg-h"><b id="sg-t">練習</b><button type="button" id="sg-x">練習を終わる</button></div>
+<div id="sg-menu" class="sgp"><h2>曲に合わせて練習</h2><div class="pick" id="sg-lv"></div><p id="sg-m" role="status"></p>
+<p>「クル クル」で車が近づきます。<b>「キター！」で車がラインの真上に来たら「通った」</b>を押します。</p><h3>採点はアベレージラリー方式</h3><p>持ち点は1000点。早着も遅着も減点で、級が上がるほど厳しくなります。</p><table class="rt"><thead><tr><th></th><th>初級</th><th>中級</th><th>上級</th></tr></thead><tbody id="sg-rt"></tbody></table><p id="sg-rs"></p><p>iPhoneを消音にしていても、曲は鳴ります。</p><p id="sg-cr"></p>
+<div class="rkb" id="sg-rk1"></div><h3>曲なしで練習</h3><div class="pick"><button type="button" id="sg-demo">早送りで練習する</button></div><p>練習は、本番の記録には残りません。</p></div>
+<div id="sg-run" hidden><div id="sg-lane" aria-hidden="true"><small>遅い</small><small>早い</small><i></i><div class="sgc" id="sg-mark"></div><div class="sgc" id="sg-c"></div></div><canvas id="sg-k" aria-hidden="true"></canvas><p id="sg-ly"></p>
+<div id="sg-nx"><span id="sg-no"></span><span id="sg-na"></span><span id="sg-cd"></span></div><p id="sg-v" role="status"></p><ol class="sgr" id="sg-r"></ol>
+<div class="pb"><button type="button" id="sghit">通った</button><input type="checkbox" switch class="hap" data-for="sghit" tabindex="-1" aria-hidden="true"></div></div>
+<div id="sg-end" class="sgp" hidden><p id="sg-sum"></p><p id="sg-ten"></p>
+<div class="pick"><button type="button" id="sg-again">もう一回</button></div>
+<label for="sg-nm">この結果の名前（書かなくてもOK）</label><input id="sg-nm" type="text" maxlength="12" autocomplete="off" enterkeyhint="done"><div class="chips" id="sg-nc" role="group" aria-label="前に使った名前"></div>
+<div class="rkb" id="sg-rk2"></div><h3>1台ごとのずれ</h3><ol class="sgr" id="sg-r2"></ol><div class="pick"><button type="button" id="sg-back">級を選び直す</button></div></div></section>
 <main id="v-log" class="in" hidden><div id="log"><h2 id="lt"></h2>
 <div class="seg" role="group" aria-label="見る物の切り替え"><button type="button" id="m-time" aria-pressed="true">通過時刻</button><button type="button" id="m-rank" aria-pressed="false">仮の順位</button></div>
 <p id="rh" hidden><b></b><span></span></p><div id="rr" hidden><b>タイムを足す場所</b><div></div></div>
@@ -330,6 +363,7 @@ button:disabled,.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{bo
 <p id="ds" role="status"></p></div></main>
 <main id="v-how" class="in" hidden><div id="how"><h2>やることは、押すだけ</h2>
 <ol><li><i>1</i><span><b>先頭車が目の前を通ったら「通った」</b>を押す。秒読みが始まる</span></li><li><i>2</i><span><b>車が通るたびに「通った」</b>。秒読みが、その車に合わせ直される</span></li><li><i>3</i><span>来なければ<b>「とばす」</b>。押し間違いは<b>「ひとつ戻す」</b></span></li></ol>
+<div class="pick"><button type="button" id="h-try">練習する</button></div>
 <h2>困った時</h2>
 <ul><li><b>違う車が先に来た</b>「とばす」を押してから「通った」。とばした車が後で来たら、「記録」でその車を押す。</li><li><b>途中から撮り始めた</b>「記録」で、今通った車を押す。そこから秒読みが始まる。</li><li><b>場所を変えた</b>「記録」の「次の場所で始める」。前の場所の記録は残る。</li></ul>
 <h2>1日の予定</h2>
@@ -438,8 +472,9 @@ const act=(n,k,t=clock())=>{run().ops.push({n,k,t:Math.round(t)});keep();draw()}
 let snd=true,ac=null,bufs=null,rings=0;try{snd=localStorage.getItem("tsugi-snd")!=="off"}catch{}
 const TICK={p:[[0,2600,.0035,.9],[.034,1700,.006,1]],s:[[0,620,.014,1]],u:[[0,1300,.004,.7],[.055,2300,.004,.9]],o:[[0,3000,.002,.3]]};
 const wave=(sr,l)=>{const a=new Float32Array(Math.ceil(sr*.12));let r=7;for(const[at,f,d,g]of l)for(let i=Math.floor(at*sr),n=0;i<a.length;i++,n++){const t=n/sr;r=(r*16807)%2147483647;a[i]+=g*Math.exp(-t/d)*(.65*Math.sin(6.2832*f*t)+.35*(r/1073741824-1))}return a};
-const audio=()=>{if(!snd)return;try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch{}ac=new A({latencyHint:"interactive"});bufs={};for(const k in TICK){const w=wave(ac.sampleRate,TICK[k]),b=ac.createBuffer(1,w.length,ac.sampleRate);b.getChannelData(0).set(w);bufs[k]=b}}if(ac.state!=="running")ac.resume?.()?.catch?.(()=>{})}catch{}};
-const tick=k=>{if(!snd||!ac||ac.state!=="running")return false;try{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=bufs[k];g.gain.value=.8;s.connect(g);g.connect(ac.destination);s.start();rings++;return true}catch{return false}};
+let sg=null; // 曲の練習の間だけ入る
+const audio=f=>{if(!snd&&f!==true)return;try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch{}ac=new A({latencyHint:"interactive"});bufs={};for(const k in TICK){const w=wave(ac.sampleRate,TICK[k]),b=ac.createBuffer(1,w.length,ac.sampleRate);b.getChannelData(0).set(w);bufs[k]=b}}if(ac.state!=="running")ac.resume?.()?.catch?.(()=>{})}catch{}};
+const tick=k=>{if(!snd||sg||!ac||ac.state!=="running")return false;try{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=bufs[k];g.gain.value=.8;s.connect(g);g.connect(ac.destination);s.start();rings++;return true}catch{return false}};
 const soon=(k,n=0)=>{if(!tick(k)&&n<6)setTimeout(()=>soon(k,n+1),40)};
 const kind=b=>({hit:"p",skip:"s",undo:"u"})[b.id]||(b.className?.startsWith?.("vt")?"p":"o");
 const drawSnd=()=>{$("snd").setAttribute("aria-pressed",String(snd));set($("snd").children[0],snd?"音あり":"音なし");set($("snd").children[1],snd?"撮影中は消す":"押すと鳴る")};
@@ -448,7 +483,7 @@ let vn=0;$("vib").addEventListener("change",()=>{vn++;setTimeout(()=>set($("vm")
 /* 振動。ボタンの上の見えないスイッチを指で直接切り替えた時だけ、iPhoneが振動する。記録は必ずボタンの側で行う。
    スイッチが効かない時、切っている時は、下のボタンをそのまま押すことになる */
 let vib=true;try{vib=localStorage.getItem("tsugi-vib")!=="off"}catch{}
-const canVib="switch" in document.createElement("input"),P={},REST={hit:["h",900],skip:["s",600],undo:["u",400]};
+const canVib="switch" in document.createElement("input"),P={},REST={hit:["h",900],skip:["s",600],undo:["u",400],sghit:["g",0]};
 const drawVib=()=>{document.body.classList.toggle("nohap",!vib||!canVib);$("vtg").setAttribute("aria-pressed",String(vib));$("vtg").textContent=!canVib?"このスマホでは振動しません":vib?"振動あり（押すと消す）":"振動なし（押すと付く）"};
 $("vtg").addEventListener("click",()=>{vib=!vib;try{localStorage.setItem("tsugi-vib",vib?"on":"off")}catch{}drawVib()});
 /* 数えない間(二度押し止め)は、振動もさせない。スイッチを休ませ、下のボタンに任せる */
@@ -472,7 +507,7 @@ const flash=t=>{const h=$("hit");h.classList.add("done");h.children[0].textConte
 $("hit").addEventListener("click",()=>{const n=Date.now();if(n-(tap.h||0)<900)return;tap.h=n;noSleep();if(app==="day"){const d=today(),c=d&&dcalc(d).left[0];if(!c)return go("log");const t=pressed(dclock),g=plate();dact(d,c.id,"p",t);flash(hm(t));swap("hit","p",g);return}const q=calc(run());if(q.pos>=C.length)return go("log");const t=pressed(clock),g=plate();act(C[q.pos].no,"p",t);flash(hms(t));swap("hit","p",g)});
 $("skip").addEventListener("click",()=>{const n=Date.now();if(n-(tap.s||0)<600)return;tap.s=n;doneT=0;if(app==="day"){const d=today(),c=d&&dcalc(d).left[0];if(c){const g=plate();dact(d,c.id,"s");swap("skip","s",g)}return}const q=calc(run());if(q.pos<C.length){const g=plate();act(C[q.pos].no,"s");swap("skip","s",g)}});
 $("undo").addEventListener("click",()=>{const n=Date.now();if(n-(tap.u||0)<400)return;if(app==="day"){const d=today();if(!d?.ops.length)return;tap.u=n;tap.h=0;const g=plate();d.ops.pop();doneT=0;dkeep(d);draw();swap("undo","u",g);return}if(!run().ops.length)return;tap.u=n;tap.h=0;const g=plate();run().ops.pop();doneT=0;keep();draw();swap("undo","u",g)});
-const practice=()=>{if(!LIST.cars.length)useList(TSUGI.practice);mode="time";demo={id:"demo",ops:[],place:"",at:Date.now(),v0:Date.now(),r0:Date.now(),sp:10};go("next");loop()};$("try").addEventListener("click",practice);$("c-try").addEventListener("click",practice);
+const practice=()=>{if(!LIST.cars.length)useList(TSUGI.practice);mode="time";demo={id:"demo",ops:[],place:"",at:Date.now(),v0:Date.now(),r0:Date.now(),sp:10};go("next");loop()};$("try").addEventListener("click",()=>SONG?sgOpen():practice());$("h-try").addEventListener("click",()=>{if(ddemo||demo)return;if(SONG)return sgOpen();app="car";practice()});$("c-try").addEventListener("click",practice);$("c-song").addEventListener("click",()=>sgOpen());
 $("dlog").addEventListener("click",()=>go(view==="log"?"next":"log"));
 $("quit").addEventListener("click",()=>{if(demo&&!LIST.cars.length)useList(LIST);demo=null;ddemo=null;dopen=ed=null;mode="time";doneT=0;go("next")});
 /* 練習で車が来る時刻。6台目は来ない */
@@ -490,7 +525,7 @@ $("a-car").addEventListener("click",()=>setApp("car"));$("a-day").addEventListen
 for(const x of ["next","log","how"])$("t-"+x).addEventListener("click",()=>go(x));
 const set=(e,s)=>{if(e.textContent!==s)e.textContent=s};drawSnd();drawVib();
 /* 大きな数字を枠の中に描く。描く字と同じ物で幅を測り、枠に合わせて縮めてから描くので、字がどう大きくなってもはみ出さない */
-const VER="1230-2345",FF='-apple-system,system-ui,"Helvetica Neue","Hiragino Sans",sans-serif',done=new Map(),info={};
+const VER="1231-1330",FF='-apple-system,system-ui,"Helvetica Neue","Hiragino Sans",sans-serif',done=new Map(),info={};
 const CUT={"通ったら押す":4,"先頭車を待つ":4,"おつかれさまでした":4,"最後の予定":3,"リスト待ち":3,"今すぐ出る":3};
 const lines=s=>{const k=CUT[s]||(/時間\d/.test(s)?s.indexOf("時間")+2:0);return k?[s.slice(0,k),s.slice(k)]:[s]};
 const paint=(id,s,o={})=>{const c=$(id);try{const W=c.clientWidth,H=c.clientHeight;if(!(W>0&&H>0))return;const D=Math.min(4,window.devicePixelRatio||1),col=getComputedStyle(c).color,now=Date.now(),key=[s,W,H,D,col].join("|"),old=done.get(id);if(old&&old.key===key&&now-old.at<3000)return;done.set(id,{key,at:now});
@@ -672,11 +707,114 @@ const rankText=()=>{const rs=picked(),a=ranking(rs);return[(demo?"【練習】":
 const note=s=>set($("cm"),s);
 $("copy").addEventListener("click",async()=>{const t=mode==="rank"?rankText():text(),b=$("txt");b.value=t;b.hidden=false;try{await navigator.clipboard.writeText(t);note("写しました。メモやチャットに貼り付けられます。")}catch{note("自動では写せませんでした。下の文を長押しして写してください。");b.focus();b.select()}});
 
+/* 曲に合わせる練習。級の表は song/levels.json、曲と時刻は級ごとに song/l1.json と l1.mp3。差し替えれば、曲も選手も変わる。本番の記録には触らない */
+const SONG="song/",WIN=1.2,sgd={},sgLoad={};let sgLv=null,sgId="",sgCur=null;
+const sgShow=v=>{for(const x of ["menu","run","end"])$("sg-"+x).hidden=x!==v;$("song").scrollTop=0};
+const okSong=d=>d&&Array.isArray(d.cars)&&d.cars.length&&d.cars.every(c=>c.t>0&&c.k<c.t&&Number.isInteger(c.no)&&typeof c.name==="string")&&Array.isArray(d.lines);
+const sgFetch=id=>sgLoad[id]||=(async()=>{const[a,b]=await Promise.all([fetch(SONG+id+".json"),fetch(SONG+id+".mp3")]);if(!a.ok||!b.ok)throw 0;const d=await a.json();if(!okSong(d))throw 0;d.mp3=await b.arrayBuffer();if(d.sting)try{const c=await fetch(SONG+"sting.mp3");if(c.ok)d.st=await c.arrayBuffer()}catch{}return sgd[id]=d})().catch(e=>{sgLoad[id]=null;throw e});
+/* 級。file が空のうちは「準備中」 */
+const sgMenu=()=>{$("sg-lv").replaceChildren(...(sgLv||[]).map(l=>{const b=document.createElement("button"),s=document.createElement("small");b.type="button";b.disabled=!l.ready;b.dataset.l=l.id;s.textContent=l.ready?l.sub:l.sub+"・準備中";b.append(l.name,s);b.addEventListener("click",()=>{sgId=l.id;sgStart()});return b}));sgRank("sg-rk1",sgId||sgLv?.find(l=>l.ready)?.id,null)};
+const sgLevels=async()=>{if(sgLv)return;try{const r=await fetch(SONG+"levels.json");if(!r.ok)throw 0;const l=await r.json();sgLv=l.filter(x=>/^[a-z0-9]+$/.test(x.id)&&x.name);sgNote();sgMenu()}catch{set($("sg-m"),"曲の一覧を読みこめませんでした。電波のある所で、開き直してください。")}};
+/* ランキング。このスマホの中だけ。本番の記録とは別の場所 */
+const RK="tsugi-song-v1";let rk={name:"",r:[]};try{const x=JSON.parse(localStorage.getItem(RK)||"null");if(x&&Array.isArray(x.r))rk={name:String(x.name||"").slice(0,12),r:x.r.filter(e=>e&&typeof e.l==="string"&&Number.isFinite(e.s)&&e.at>0).map(e=>({id:String(e.id),l:e.l,k:String(e.k||""),u:!!e.u,n:String(e.n||"").slice(0,12),at:+e.at,s:+e.s,a:+e.a||0,m:+e.m||0,h:+e.h||0,c:+e.c||0}))}}catch{}
+const rkSave=()=>{try{localStorage.setItem(RK,JSON.stringify(rk))}catch{}};
+const rkList=l=>rk.r.filter(e=>e.l===l&&e.k===sgKey(l)).sort((a,b)=>b.s-a.s||a.at-b.at);
+/* アベレージラリー方式。持ち点から、指定時刻(キター)との差を減点する。早着も遅着も同じ。
+   per=0.01秒ごとの点 cap=1台の上限 miss=押し忘れ air=車のいない時に押した bonus=突然の車を押せた sud=逃した */
+const FULL=1000,FREE=2,RULE={l1:{per:1,cap:40,miss:60,air:0},l2:{per:2,cap:80,miss:120,air:0},l3:{per:3,cap:120,miss:200,air:30,bonus:150,sud:200}},rule=l=>RULE[l]||RULE.l1;
+const cs=o=>Math.round(Math.abs(o)*100),lost=(c,l)=>{const r=rule(l);if(c.sud)return c.off==null?r.sud||0:-(r.bonus||0);if(c.off==null)return r.miss;const d=cs(c.off);return d<=FREE?0:Math.min(r.cap,d*r.per)},pt=x=>(x<0?"−"+-x:x)+"点",pm=x=>x>0?"−"+x+"点":x<0?"＋"+-x+"点":"減点なし";
+/* 突然の車。呼び名は級の表(levels.json の sud)から */
+const sud=()=>({who:"突然の車",long:"突然の車",no:0,...sgLv?.find(l=>l.sud)?.sud});
+/* 曲か採点が変わったら、前の記録とは分ける */
+const sgKey=l=>"2:"+(sgLv?.find(x=>x.id===l)?.rev||"");
+const sgLine=(e,k,old,me)=>{const r=document.createElement("li"),n=document.createElement("i"),s=document.createElement("span"),p=document.createElement("em"),m=document.createElement("small"),d=J(e.at);n.textContent=k+1+"位";s.textContent=e.n||"名前なし";p.textContent=e.k?pt(e.s):e.s.toFixed(1)+"点";m.textContent=(d.getUTCMonth()+1)+"/"+d.getUTCDate()+" "+hm(e.at)+"・"+(e.h?"平均のずれ "+sec(e.a):"押していません")+(e.u?"・"+sud().who+"を押せた":"");if(me)r.className="me";r.append(n,s,p,m);return r};
+const sgRank=(id,l,cur)=>{const box=$(id);box.replaceChildren();if(!l)return;const a=rkList(l),b=rk.r.filter(e=>e.l===l&&e.k!==sgKey(l)).sort((x,y)=>y.at-x.at),nm=sgLv?.find(x=>x.id===l)?.name||"";
+ if(a.length){const t=document.createElement("h3"),o=document.createElement("ol"),i=a.findIndex(e=>e.id===cur);t.textContent=nm+"のランキング";for(const[k,e]of a.entries())if(k<10||k===i)o.append(sgLine(e,k,false,k===i));box.append(t,o)}
+ if(b.length){const d=document.createElement("details"),s=document.createElement("summary"),o=document.createElement("ol");s.textContent=nm+"の前の採点の記録（"+b.length+"回）";for(const e of b.slice(0,10)){const x=sgLine(e,0,true,false);x.children[0].textContent="前";o.append(x)}d.append(s,o);box.append(d)}};
+const sgNames=()=>{const l=[...new Set(rk.r.slice().sort((a,b)=>b.at-a.at).map(e=>e.n).filter(Boolean))].slice(0,6);$("sg-nc").replaceChildren(...l.map(x=>{const b=document.createElement("button");b.type="button";b.textContent=x;b.setAttribute("aria-pressed",String(x===sgCur?.n));b.addEventListener("click",()=>{$("sg-nm").value=x;sgName()});return b}))};
+const sgName=()=>{if(!sgCur)return;rk.name=sgCur.n=$("sg-nm").value.trim().slice(0,12);rkSave();sgNames();sgRank("sg-rk2",sgCur.l,sgCur.id)};
+$("sg-nm").addEventListener("input",sgName);
+{const c=k=>["l1","l2","l3"].map(l=>RULE[l][k]?"−"+RULE[l][k]:"なし");for(const[n,k]of[["0.01秒ずれるごと","per"],["押し忘れ","miss"],["車がいない時に押す","air"]]){const r=document.createElement("tr");for(const x of[n,...c(k)]){const d=document.createElement("td");d.textContent=x;r.append(d)}$("sg-rt").append(r)}
+}
+const sgNote=()=>{const l=sgLv||[];set($("sg-rs"),l.some(x=>x.sud&&x.ready)?"上級だけ、曲のどこかに"+sud().long+"が、とんでもない速さで現れます。場所は毎回変わります。押せたら＋"+RULE.l3.bonus+"点、逃したら−"+RULE.l3.sud+"点。":"");set($("sg-cr"),l.find(x=>x.credit)?.credit||"")};
+const sgOpen=()=>{$("song").hidden=false;document.body.style.overflow="hidden";sgShow("menu");set($("sg-t"),"練習");set($("sg-m"),"");sgMenu();sgLevels()};
+const sgStop=()=>{const s=sg;sg=null;if(!s)return;try{s.src.onended=null;s.src.stop()}catch{}try{s.fx?.stop()}catch{}try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch{}if(!snd)try{ac?.suspend?.()?.catch?.(()=>{})}catch{}};
+const sgClose=()=>{sgStop();$("song").hidden=true;document.body.style.overflow="";draw()};
+/* 曲の今の位置(秒)。音の時計を基準に、スピーカーから出るまでの遅れを引く。細かいがたつきは画面の時計でならす */
+const sgPos=(s,at=performance.now())=>{const d=ac.currentTime-performance.now()/1000;s.base=s.base==null||Math.abs(d-s.base)>.06?d:s.base+(d-s.base)*.05;return at/1000+s.base-s.t0-Math.min(.5,ac.outputLatency||ac.baseLatency||0)};
+/* 突然の車。表の slots([キターの時刻, 短い音を鳴らし始める時刻])から1つ選ぶ。前の回と同じ場所は選ばない */
+const ZP=.9;let zoom=null,sgLast="";try{sgLast=localStorage.getItem("tsugi-song-last")||""}catch{}
+const sgSud=(d,id)=>{const a=(d.slots||[]).filter(x=>id+x[0]!==sgLast);if(!a.length)return null;const[t,at]=a[Math.floor(Math.random()*a.length)];sgLast=id+t;try{localStorage.setItem("tsugi-song-last",sgLast)}catch{}return{t,at,k:t-.16,no:sud().no,name:sud().who,push:true,sud:true,off:null,done:false}};
+/* 音の頭が、表の時刻からどれだけ遅れているか。mp3の頭の空白が、スマホによって残る分 */
+const sgPad=(b,first)=>{const a=b.getChannelData(0);let i=0;while(i<a.length&&Math.abs(a[i])<=.03)i++;const x=i/b.sampleRate-first;return x>-.02&&x<.15?x:0},sgDec=m=>new Promise((r,j)=>{const p=ac.decodeAudioData(m.slice(0),r,j);p?.then?.(r,j)});
+/* 近づいて抜けていく車の音を、その場で作る（短い音の曲が無い時の代わり）。いちばん近いのが頭から0.9秒 */
+const sgZoom=()=>{if(zoom)return zoom;const r=ac.sampleRate,n=Math.floor(r*1.7),b=ac.createBuffer(1,n,r),a=b.getChannelData(0);let f=0,q=7,l=0;for(let i=0;i<n;i++){const t=i/r-ZP;f+=(230*(1-.42*Math.tanh(t*11)))/r;q=(q*16807)%2147483647;l+=.25*((q/1073741824-1)-l);const s=(f%1)*2-1,s2=(f*2.01%1)*2-1;a[i]=Math.tanh((.7*s+.4*s2+1.1*l)*1.3)*.85/(1+(t*(t<0?6:4.5))**2)*Math.min(1,i/900,(n-i)/3000)}return zoom=b};
+const sgStart=async()=>{sgStop();const me=sg={wait:true},id=sgId;sgShow("menu");set($("sg-m"),sgd[id]?"":"曲を読みこんでいます…");try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch{}audio(true);noSleep();
+ const fail=m=>{if(sg===me)sgStop();sgShow("menu");set($("sg-m"),m)};
+ let d;try{d=await sgFetch(id)}catch{return fail("曲を読みこめませんでした。電波のある所で、もう一度押してください。")}
+ if(sg!==me)return;if(!ac)return fail("このスマホでは曲を鳴らせませんでした。");
+ try{if(ac.state!=="running")await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,1500))]);d.buf||=await sgDec(d.mp3);if(d.st&&!d.sb)try{d.sb=await sgDec(d.st);d.sp=sgPad(d.sb,d.sting.first)}catch{d.st=null}}catch{return fail("曲を鳴らせませんでした。もう一度押してください。")}
+ if(sg!==me)return;if(ac.state!=="running")return fail("音が出せませんでした。もう一度押してください。");
+ d.shift??=sgPad(d.buf,d.first);
+ const src=ac.createBufferSource(),vol=ac.createGain(),t0=ac.currentTime+.12,cars=d.cars.map(c=>({...c,off:null,done:!c.push})),sd=rule(id).bonus?sgSud(d,id):null;src.buffer=d.buf;src.connect(vol);vol.connect(ac.destination);let fx=null;
+ let lines=d.lines,sk=null;if(sd){cars.push(sd);cars.sort((a,b)=>a.t-b.t);const v=d.sb&&sd.at!=null,q=d.sting,g=vol.gain,T=t0+sd.t;
+  if(v){const w=(a,b,t)=>[...t].map((c,i,l)=>[a+(b-a)*i/l.length,a+(b-a)*(i+1)/l.length,c]);sk=q.kr?.length?q.kr.map(c=>[c[0]+sd.at,c[1]+sd.at,c[2]]):[...w(sd.at+q.n,sd.at+q.k-.02,q.name),[0,0," "],...w(sd.at+q.k,sd.t-.02,"クルクル"),[0,0," "],...w(sd.t,sd.t+.5,"キター！")];lines=lines.filter(x=>x[0]<sd.at||x[0]>sd.t+.6).concat([[sd.at+q.n,q.name],[sd.at+q.k,"クル クル"],[sd.t,"キター！"]]).sort((a,b)=>a[0]-b[0])}
+  try{const e=ac.createGain();fx=ac.createBufferSource();fx.buffer=v?d.sb:sgZoom();e.gain.value=.7;fx.connect(e);e.connect(ac.destination);v?fx.start(t0+sd.at,d.sp):fx.start(T-ZP);g.setValueAtTime(1,T-1);g.linearRampToValueAtTime(.58,T-.87);g.setValueAtTime(.58,T+.9);g.linearRampToValueAtTime(1,T+1.3)}catch{}}
+ const pu=cars.filter(c=>c.push);for(const[i,c]of pu.entries())c.w=Math.min(c.sud?.35:WIN,...[pu[i-1],pu[i+1]].filter(Boolean).map(x=>Math.max(.3,Math.abs(x.t-c.t)*.55)));
+ src.start(t0,d.shift);
+ sg={src,fx,t0,base:null,cars,sd,air:0,lines,kara:Array.isArray(d.kara)?d.kara:null,sk,solo:d.solo,dur:d.dur,lv:id};
+ set($("sg-m"),"");set($("sg-v"),"");$("sg-v").className="";$("sg-mark").style.visibility="hidden";sgRow("sg-r",sg.cars,id);sgHead();sgShow("run");requestAnimationFrame(sgLoop)};
+const sec=x=>Math.abs(x).toFixed(2)+"秒";
+/* 練習中は近くの6台だけ、終わったら全部 */
+const sgRow=(id,cars,lv)=>{let l=cars.filter(c=>c.push&&(!c.sud||c.done));const all=id==="sg-r2";if(!all){const i=l.filter(c=>c.done).length;l=l.slice(Math.max(0,Math.min(i-4,l.length-6))).slice(0,6)}$(id).replaceChildren(...l.map(c=>{const l=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");b.textContent=c.no;const v=c.done?lost(c,lv):null,d=c.off==null?null:cs(c.off);s.textContent=v==null?"":(all&&!c.sud?d==null?"押し忘れ ":d<=FREE?"オンタイム ":(c.off<0?"早着":"遅着")+(d/100).toFixed(2)+" ":"")+(v>0?"−"+v:v<0?"＋"+-v:all?"":"◎");l.className=c.off!=null&&(c.sud||d<=FREE)?"ok":c.done&&c.off==null?"no":"";l.append(b,s);return l}))};
+const sgX=(p,c)=>(p-c.t)/(c.t-c.k); // 1で画面の端からラインまで。クルクルの頭で端、キターで真上
+/* カラオケ。歌に合わせて、字の色を左から塗り変える。2行を交互に使い、いまの行と、次に歌う行(薄い)を出す。
+   絵で描くので、スマホの字の拡大ではみ出さない */
+const kaW=(x,r)=>{let a=0;const w=r.map(c=>{const v=c[2]===" "?32:x.measureText(c[2]).width,q=a;a+=v;return[q,v]});return{w,sum:a}};
+const kaRow=(x,r,p,W,y,H,D,ink,col,big)=>{x.font='900 100px "Hiragino Sans","Noto Sans JP",sans-serif';const m=kaW(x,r),f=Math.min(H*(big?.7:.8),(W-24*D)/(m.sum/100)),k=f/100,x0=(W-m.sum*k)/2,on=p>=r[0][0]-.3;x.font=`900 ${f}px "Hiragino Sans","Noto Sans JP",sans-serif`;
+ let to=0;for(const[i,c]of r.entries()){if(c[2]===" "||p<c[0])continue;to=m.w[i][0]+m.w[i][1]*Math.min(1,(p-c[0])/Math.max(.01,c[1]-c[0]))}
+ const dr=()=>{for(const[i,c]of r.entries())if(c[2]!==" ")x.fillText(c[2],x0+m.w[i][0]*k,y)};
+ x.globalAlpha=on?1:.38;x.fillStyle=ink;dr();if(to>0){x.save();x.beginPath();x.rect(0,y-H,x0+to*k,H*2);x.clip();x.globalAlpha=1;x.clearRect(0,y-H/2,x0+to*k,H);x.fillStyle=col;dr();x.restore()}x.globalAlpha=1;return to};
+const sgKara=(s,p)=>{if(!s.kara)return;const c=$("sg-k"),D=Math.min(3,window.devicePixelRatio||1),W=Math.round((c.clientWidth||360)*D),H=Math.round((c.clientHeight||110)*D);if(c.width!==W)c.width=W;if(c.height!==H)c.height=H;const x=c.getContext("2d");s.kc||=(()=>{const g=getComputedStyle(c);return[g.color,g.borderTopColor]})();x.clearRect(0,0,W,H);x.textBaseline="middle";x.textAlign="left";
+ if(s.sk&&p>=s.sk[0][0]-.1&&p<s.sk.at(-1)[1]+.3)return kaRow(x,s.sk,p,W,H/2,H,D,s.kc[0],s.kc[1],true);
+ for(const n of[0,1]){const r=s.kara.find((r,i)=>i%2===n&&r.at(-1)[1]+.22>p);if(r)kaRow(x,r,p,W,H*(n?.75:.25),H/2,D,...s.kc)}};
+const sgLoop=()=>{const s=sg;if(!s?.src)return;try{if(ac.state!=="running"){s.dead||=Date.now();if(Date.now()-s.dead>1500){sgStop();sgShow("menu");set($("sg-m"),"音が止まりました。もう一度押してください。");return}}else s.dead=0;
+ const p=sgPos(s),W=($("sg-lane").clientWidth||360)/2+56,m=s.cars.find(c=>c.sud&&Math.abs(sgX(p,c))<=1.02)||s.cars.find(c=>Math.abs(sgX(p,c))<=1.02),e=$("sg-c");
+ e.style.visibility=m?"visible":"hidden";if(m){set(e,String(m.no));e.classList.toggle("look",!m.push);e.classList.toggle("sud",!!m.sud);e.style.transform=`translateX(${(-sgX(p,m)*W).toFixed(1)}px)`}
+ $("sg-lane").classList.toggle("hit",s.cars.some(c=>p>=c.t&&p<c.t+.16));
+ let w="",wt=0;for(const[t,x]of s.lines){if(t>p)break;w=x;wt=t}if(p-wt>1.6)w="";const so=s.solo&&p>=s.solo.start&&p<s.solo.end;if(so&&!(s.sd&&p>=s.sd.t-.8&&p<s.sd.t+1.2))w="ギターソロ";$("sg-lane").classList.toggle("so",!!so);if(so&&s.sv!==1){s.sv=1;set($("sg-v"),"次の車まで、ひと休み");$("sg-v").className=""}else if(!so&&s.sv===1){s.sv=2;set($("sg-v"),"")}set($("sg-ly"),w);try{sgKara(s,p)}catch{}
+ for(const c of s.cars)if(!c.done&&p>c.t+c.w){c.done=true;sgSay((c.sud?sud().who+"を逃した！ ":"押し忘れ ")+pm(lost(c,s.lv)),"ng")}
+ const n=s.cars.find(c=>c.t+.35>p&&(!c.sud||p>=c.k));if(n){set($("sg-no"),String(n.no));set($("sg-na"),n.name);const r=n.t-p;set($("sg-cd"),!n.push?"見るだけ":r<=0?"いま":ms(Math.ceil(r)*1000))}else{set($("sg-no"),"✓");set($("sg-na"),"全部通りました");set($("sg-cd"),"")}
+ if(s.mk&&p>s.mk)$("sg-mark").style.visibility="hidden",s.mk=0;
+ if(p>=s.dur-.1)return sgDone()}catch{}requestAnimationFrame(sgLoop)};
+const sgLeft=s=>FULL-s.air*rule(s.lv).air-s.cars.filter(c=>c.push&&c.done).reduce((a,c)=>a+lost(c,s.lv),0);
+const sgHead=()=>{const t=$("sg-t"),e=document.createElement("em");e.textContent=pt(sgLeft(sg));t.replaceChildren(sgLv?.find(x=>x.id===sg.lv)?.name||"",e)};
+const sgSay=(t,k)=>{set($("sg-v"),t);$("sg-v").className="";void $("sg-v").offsetWidth;$("sg-v").className=k||"";sgRow("sg-r",sg.cars,sg.lv);sgHead()};
+/* 触れた瞬間の曲の位置で決める。いちばん近い車とくらべる */
+let sgDn=0;const sgHit=at=>{const s=sg;if(!s?.src)return;const p=sgPos(s,at),c=s.cars.filter(c=>c.push&&c.off==null&&!c.done&&Math.abs(p-c.t)<=c.w).sort((a,b)=>Math.abs(p-a.t)-Math.abs(p-b.t))[0];again($("sghit"),"zap");setTimeout(()=>$("sghit").classList.remove("zap"),450);
+ if(!c){const a=rule(s.lv).air;if(a&&p>s.cars[0].k-2)s.air++;sgSay(a?"車がいません "+pm(a):"まだ来ていません",a?"ng":"");return}
+ c.off=p-c.t;c.done=true;const d=cs(c.off),ok=c.sud||d<=FREE,k=$("sg-mark"),W=($("sg-lane").clientWidth||360)/2+56;k.className="sgc"+(ok?" ok":"");set(k,String(c.no));k.style.transform=`translateX(${(-Math.max(-.72,Math.min(.72,c.sud?0:sgX(p,c)))*W).toFixed(1)}px)`;k.style.visibility="visible";s.mk=c.t+1.7;
+ sgSay(c.sud?sud().who+"を押せた！ "+pm(lost(c,s.lv)):ok?"オンタイム！ 減点なし":(c.off<0?"早着 ":"遅着 ")+sec(c.off)+" "+pm(lost(c,s.lv)),c.sud?"sud":ok?"ok":d*rule(s.lv).per>=rule(s.lv).cap?"ng":"")};
+const sgDone=()=>{for(const c of sg.cars)c.done=true;const lv=sg.lv,air=sg.air,s=sgLeft(sg),l=sg.cars.filter(c=>c.push),sd=l.find(c=>c.sud),g=l.filter(c=>!c.sud),h=g.filter(c=>c.off!=null),n=h.filter(c=>cs(c.off)<=FREE).length,avg=h.reduce((a,c)=>a+Math.abs(c.off),0)/(h.length||1),me=h.reduce((a,c)=>a+c.off,0)/(h.length||1),tt=g.reduce((a,c)=>a+lost(c,lv),0);sgStop();set($("sg-t"),"結果");
+ sgCur={id:"s"+Date.now().toString(36),l:lv,k:sgKey(lv),u:!!sd&&sd.off!=null,n:rk.name,at:Date.now(),s,a:Math.round(avg*1000)/1000,m:Math.round(me*1000)/1000,h:h.length,c:g.length};rk.r.push(sgCur);if(rk.r.length>400)rk.r=rk.r.slice().sort((a,b)=>b.at-a.at).slice(0,300);rkSave();
+ const o=rkList(lv),q=$("sg-sum"),b=document.createElement("b");b.textContent=pt(s);q.replaceChildren(b,(o.indexOf(sgCur)+1)+"位（"+o.length+"回のうち）・オンタイム"+n+"台／"+g.length+"台");
+ set($("sg-ten"),(!h.length?"今回は1台も押していません。":Math.abs(me)<.02?"早着と遅着のくせは、ほとんどありません。":"平均で"+sec(me)+(me<0?"早着":"遅着")+"のくせがあります。")+(h.length<g.length?"押し忘れは"+(g.length-h.length)+"台。":"")+"ずれと押し忘れで"+pm(tt)+(air?"、車がいない時に押して"+pm(air*rule(lv).air):"")+(sd?"、"+sud().who+"で"+pm(lost(sd,lv)):"")+"。");
+ $("sg-nm").value=rk.name;sgNames();sgRank("sg-rk2",lv,sgCur.id);sgRow("sg-r2",l,lv);sgShow("end")};
+$("sghit").parentNode.addEventListener("pointerdown",e=>{sgDn=Date.now();const n=performance.now(),t=e.timeStamp;sgHit(t>0&&n-t>=0&&n-t<300?t:n)},{passive:true});
+$("sghit").addEventListener("click",()=>{if(Date.now()-sgDn>3000)sgHit(performance.now())}); // 指でなく、読み上げなどで押した時
+$("sg-back").addEventListener("click",()=>{sgShow("menu");set($("sg-t"),"練習");sgMenu()});$("sg-again").addEventListener("click",sgStart);$("sg-demo").addEventListener("click",()=>{sgClose();app="car";practice()});
+$("sg-x").addEventListener("click",sgClose);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&sg){sgStop();sgShow("menu");set($("sg-m"),"画面を離れたので止めました。")}});
+
 /* 始める */
 try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&Array.isArray(x.runs)){const rs=x.runs.filter(okRun).map(clean);if(rs.length){S={runs:rs,cur:rs.some(r=>r.id===x.cur)?x.cur:rs.at(-1).id};for(const r of rs)if(r.rev)dirty.add(r.id);
  const l=run().ops.at(-1);if(l&&Date.now()-l.t>432e5){const f=fresh();S.runs.push(f);S.cur=f.id}}}}catch{lsOK=false} // 12時間たっていたら新しい記録から
-if(PWA){const n=$("net");n.innerHTML="<b>電波なしの準備</b><span></span>";const say=s=>set(n.children[1],s);say("準備しています。電波のある所で、このまま少し待ってください。");
- (async()=>{try{await navigator.storage?.persist?.()}catch{}try{const had=!!navigator.serviceWorker.controller,reg=await navigator.serviceWorker.register("./sw.js");navigator.serviceWorker.addEventListener?.("controllerchange",()=>{if(had)$("upd").hidden=false});document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg?.update?.()?.catch?.(()=>{})});await navigator.serviceWorker.ready;if(!(await caches.match("./index.html")))throw 0;say("できました。電波がなくても、閉じても、また開けます。")}catch{say("まだできていません。電波のある所で、開き直してください。")}})()}
+/* 曲も、このスマホに覚えさせる。sw.js が、1回読んだ曲をしまう */
+const songs=async say=>{const ok="できました。電波がなくても、閉じても、また開けます。";try{const l=(await(await fetch(SONG+"levels.json")).json()).filter(x=>x.ready),f=["levels.json",...l.flatMap(x=>[x.id+".json",x.id+".mp3"]),...(l.some(x=>x.sud)?["sting.mp3"]:[])];for(const[i,x]of f.entries()){say(ok+" 曲は準備中です（"+(i+1)+"／"+f.length+"）。");const r=await fetch(SONG+x);if(!r.ok)throw 0;await r.arrayBuffer()}
+ for(const x of f)if(!(await caches.match(SONG+x)))throw 0;say(ok+" 曲も鳴ります。")}catch{say(ok+" 曲だけ、まだです。電波のある所で開き直してください。")}};
+if(PWA&&document.documentElement.hasAttribute("data-trial")){$("net").textContent="ここは試しのページです。電波なしの準備はしません。"}
+else if(PWA){const n=$("net");n.innerHTML="<b>電波なしの準備</b><span></span>";const say=s=>set(n.children[1],s);say("準備しています。電波のある所で、このまま少し待ってください。");
+ (async()=>{try{await navigator.storage?.persist?.()}catch{}try{const had=!!navigator.serviceWorker.controller,reg=await navigator.serviceWorker.register("./sw.js");navigator.serviceWorker.addEventListener?.("controllerchange",()=>{if(had)$("upd").hidden=false});document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg?.update?.()?.catch?.(()=>{})});await navigator.serviceWorker.ready;if(!(await caches.match("./index.html")))throw 0;say("できました。電波がなくても、閉じても、また開けます。");await songs(say)}catch{say("まだできていません。電波のある所で、開き直してください。")}})()}
 local();
 try{const x=JSON.parse(localStorage.getItem(DK)||"null");if(x)for(const d of Object.values(x))if(okDay(d)){D[d.id]=cleanDay(d);if(d.rev)ddirty.add(d.id)}}catch{dlsOK=false}
 try{const x=JSON.parse(localStorage.getItem("tsugi-smp")||"null");if(okSmp(x)){smp={label:x.label,items:x.items.map(cleanItem)};drawSmp()}}catch{}
